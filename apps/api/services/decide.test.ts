@@ -28,7 +28,7 @@ const answer = (
   scope: Answer['scope'],
   items: Answer['items'],
   rest = false
-): Answer => ({ items, rest, scope })
+): Answer => ({ isRequest: false, items, rest, scope })
 
 const no = { odds: 0.9, verb: 'none' } as const
 
@@ -138,5 +138,25 @@ describe('bindAnswer', () => {
       answer('named', [{ odds: 0.99, verb: 'unsubscribe' }])
     )
     expect(bound).toEqual([])
+  })
+  test('the same request again gets a fresh recap instead of running what waits', () => {
+    const items = [
+      card('vue', 'archive', {
+        ref: { id: 'vue', kind: 'consent', tool: 'unsubscribe', type: 'card' },
+      }),
+      card('hetzner', 'pay'),
+    ]
+    const { bound, rest, unclear } = bindAnswer(items, {
+      ...answer('named', [
+        { odds: 1, verb: 'approve' },
+        { odds: 0.9, verb: 'skip' },
+      ]),
+      isRequest: true,
+    })
+    expect(bound.map(({ item, verb }) => [item.key, verb])).toEqual([
+      ['card:hetzner', 'skip'],
+    ])
+    expect(unclear).toEqual([])
+    expect(rest).toBe(true)
   })
 })

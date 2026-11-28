@@ -349,10 +349,19 @@ interface Picked {
 }
 
 export interface Answer {
+  isRequest: boolean
   items: Picked[]
   rest: boolean
   scope: 'all' | 'named' | 'none'
 }
+
+/** What a request only ever proposes: the agent recaps it and a yes to that recap runs it. */
+const RUNS = new Set<DecisionVerb>([
+  'approve',
+  'always_archive',
+  'always_mark_read',
+  'unsubscribe',
+])
 
 /** The user's list as they saw it: a null is an item settled since, which keeps its number so the rest never shift. */
 type Items = (OpenItem | null)[]
@@ -363,7 +372,7 @@ const stepOf = (item: OpenItem) =>
 /**
  * The binding rules, apart from the reader so they can be tested: a verb binds only at its odds; a bare yes binds only
  * when every listed item asks the same thing, and never an item the list did not show; two sends in one reply send
- * nothing and ask which first.
+ * nothing and ask which first; an instruction given anew never runs what waits, the agent recaps it first.
  */
 export const bindAnswer = (items: Items, answer: Answer) => {
   const listed = items.filter((item) => item?.listed)
@@ -378,7 +387,7 @@ export const bindAnswer = (items: Items, answer: Answer) => {
   ) {
     return { ...none, unclear: listed.filter((item) => item !== null) }
   }
-  const picked = items.flatMap((item, index) => {
+  const read = items.flatMap((item, index) => {
     const pick = answer.items[index]
     return item &&
       pick &&
@@ -388,6 +397,10 @@ export const bindAnswer = (items: Items, answer: Answer) => {
       ? [{ item, odds: pick.odds, verb: pick.verb }]
       : []
   })
+  const picked = answer.isRequest
+    ? read.filter(({ verb }) => !RUNS.has(verb))
+    : read
+  const rest = answer.rest || picked.length < read.length
   const sure = picked.filter(
     ({ item, odds, verb }) => odds >= (isSure(item, verb) ? SURE_ODDS : ODDS)
   )
@@ -398,7 +411,7 @@ export const bindAnswer = (items: Items, answer: Answer) => {
   return {
     bound: isOneByOne ? sure.filter((pick) => !sends.includes(pick)) : sure,
     oneByOne: isOneByOne ? sends.map(({ item }) => item) : [],
-    rest: answer.rest,
+    rest,
     unclear: picked
       .filter((pick) => !sure.includes(pick))
       .map(({ item }) => item),
@@ -411,6 +424,10 @@ const readAnswer = async (items: Items, text: string): Promise<Answer> => {
   )
   const { answers } = await jev.systemOne({
     questions: {
+      asks: choice('Whether it answers the bot or asks anew', {
+        answer: 'Answers the bot: yes, no, ok, numbers, "ok, unsubscribe"',
+        request: 'Gives the whole instruction anew: what to do and to whom',
+      }),
       rest: choice(
         'Whether the message also asks or requests something beyond answering the items',
         {
@@ -452,6 +469,7 @@ const readAnswer = async (items: Items, text: string): Promise<Answer> => {
     { choice: string; probabilities: Record<string, number> } | undefined
   >
   return {
+    isRequest: read.asks?.choice === 'request',
     items: items.map((_, index) => {
       const answer = read[`item${index}`]
       const verb = (answer?.choice ?? 'none') as Picked['verb']
