@@ -223,7 +223,7 @@ export const PRICE_USD: Record<PaidPlan, Record<BillingInterval, number>> = {
 export const PLAN_ALLOWANCE_USD = {
   lite: 2.5,
   max: 20.4,
-  pro: 5.69,
+  pro: 5.68,
   trial: 2.5,
 } satisfies Record<Exclude<Plan, 'free'>, number>
 
@@ -384,20 +384,29 @@ export const waitsForUser = (kind: ActionKind) =>
   !(PROPOSAL_KINDS as readonly string[]).includes(kind)
 
 /** Whose chat a card is in: the bot that made it, else the bot its email matched, else Fewmail's. */
+/** A request in words waits in the chat that asked it, never in the chat of the bot that sorts its email: only there can a "no" reach it. */
 export const botOfCard = (card: {
-  action: { botId: string | null }
+  action: { botId: string | null; kind: ActionKind }
   analysis: { botId: string | null } | null
-}) => card.action.botId ?? card.analysis?.botId ?? 'fewmail'
+}) =>
+  card.action.botId ??
+  (card.action.kind === 'consent' ? null : card.analysis?.botId) ??
+  'fewmail'
 
-/** `message` / `answer`: the chat; `nudge`: what the bot said it would come back with (`remind_later`); `no_plan` / `spent`: why it could not answer; `digest`: the bot's report of the day. */
+/** `message` / `answer`: the chat; `decided`: what the user's words settled, computed (`services/decide.ts`); `nudge`: what the bot said it would come back with (`remind_later`); `no_plan` / `spent` / `limit`: why it could not answer (`limit`: Free's answers in words are used up); `digest`: the bot's report of the day. */
 export const BOT_POST_KINDS = [
   'message',
   'answer',
+  'decided',
   'nudge',
   'no_plan',
   'spent',
+  'limit',
   'digest',
 ] as const
+
+/** Free's answers in words a month (`services/decide.ts`): each costs a Jev decision, about $0.0002, and nothing else on Free could settle a card. */
+export const FREE_DECISIONS = 30
 export type BotPostKind = (typeof BOT_POST_KINDS)[number]
 
 /** What Fewmail's digest counted when it was written: the headline and its sentence, kept as they were that morning. */

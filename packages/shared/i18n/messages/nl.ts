@@ -47,7 +47,7 @@ export const nl: Messages = {
     pending: 'wacht op jou',
   },
   agent: {
-    decideOnHome: 'Beslis in Fewmail',
+    decideOnHome: 'Antwoord in de chat van Fewmail Bot',
     fromAgent: 'De agent vraagt',
     mcpAsks: (client: string) => `${client} vraagt via MCP`,
     calendar: (email: string) => `In de agenda van ${email}`,
@@ -760,23 +760,11 @@ export const nl: Messages = {
   },
   queue: {
     addToCalendar: 'Aan agenda toevoegen',
-    writeReminder: 'Herinnering schrijven',
-    approve: 'Goedkeuren',
-    delete: 'Verwijderen',
     pick: 'Kiezen',
     picked: (n: number) => `${n} gekozen`,
     unpick: 'Niet kiezen',
     askedByYou: 'Op jouw verzoek',
-    draftedInVoice: 'Opgesteld in jouw stijl',
-    openEmail: 'E-mail openen',
-    send: 'Versturen',
-    rewrite: 'Herschrijven',
     shorterInstruction: 'Maak het korter.',
-    new: 'Nieuw',
-    skipStale: 'Alle overslaan',
-    skipped: (n: number) => `Overgeslagen: ${n}`,
-    stale: (n: number) => `Ouder dan een week: ${n}`,
-    skip: 'Overslaan',
   },
   reminders: {
     followUp: 'Opvolgen',
@@ -799,7 +787,68 @@ export const nl: Messages = {
       `Nieuwe betaalgegevens van ${domain}. Bevestig telefonisch voordat je betaalt.`,
     title: 'Controleer voordat je iets doet',
   },
+  decide: {
+    changed: (items: string) =>
+      `${items} is veranderd terwijl je antwoordde: kijk er nog eens naar.`,
+    did: {
+      always_archive: 'vanaf nu archiveert een bot hun mail',
+      always_mark_read: 'vanaf nu markeert een bot hun mail als gelezen',
+      approve: 'gedaan',
+      cancel: 'gestopt, het wacht weer op je',
+      keep: 'blijft zoals altijd',
+      rewrite: 'antwoord herschreven',
+      shorter: 'antwoord ingekort',
+      skip: 'overgeslagen',
+      unsubscribe: 'afgemeld',
+    },
+    done: (items: string) => `Klaar: ${items}.`,
+    draft: 'Mijn antwoord:',
+    failed: (items: string) => `Het lukte niet voor ${items}: het wacht nog.`,
+    heard: (text: string) => `Gehoord: ‘${text}’.`,
+    hint: 'Antwoord in woorden, bijvoorbeeld ‘1 versturen, 2 overslaan’.',
+    limit: (count: number, date: string) =>
+      `Op het gratis abonnement begrijp ik ${count} antwoorden in woorden per maand, en die zijn op tot ${date}. Met een abonnement antwoord je zoveel je wilt, ook met je stem.`,
+    newSender: (name: string, count: number, opened: number) =>
+      `Nieuw van ${name}: ${plural('nl', count, { one: (n) => `${n} mail`, other: (n) => `${n} mails` })} in twee weken, ${opened} geopend. Afmelden, altijd archiveren of houden zoals altijd?`,
+    oneByOne: (items: string) =>
+      `Ik verstuur één mail per goedkeuring. Welke eerst: ${items}?`,
+    sending: (to: string) => `Versturen naar ${to}`,
+    sendingIn: (to: string, seconds: number) =>
+      `Versturen naar ${to} over ${seconds} s. Schrijf ‘annuleer’ om het te stoppen.`,
+    suggestion: (
+      name: string,
+      count: number,
+      effect: 'archive' | 'mark_read'
+    ) =>
+      effect === 'archive'
+        ? `${name}: ${plural('nl', count, { one: (n) => `${n} mail`, other: (n) => `${n} mails` })} deze maand en geen ervan had je nodig. Een bot maken die ze zelf archiveert?`
+        : `${name}: ${plural('nl', count, { one: (n) => `${n} mail`, other: (n) => `${n} mails` })} deze maand en geen ervan had je nodig. Een bot maken die ze zelf als gelezen markeert?`,
+    tidy: (count: number) =>
+      plural('nl', count, {
+        one: (n) =>
+          `${n} rustige mail opruimen zoals ik voorstel (archiveren of gelezen)?`,
+        other: (n) =>
+          `${n} rustige mails opruimen zoals ik voorstel (archiveren of gelezen)?`,
+      }),
+    unclear: (items: string) =>
+      `Ik begreep niet welke je bedoelt: ${items}. Schrijf het nummer.`,
+    unclearOne: (item: string) =>
+      `Ik begreep niet wat ik met ${item} moet doen: schrijf ja of nee.`,
+    waiting: (count: number) =>
+      plural('nl', count, {
+        one: (n) => `${n} ding wacht op je:`,
+        other: (n) => `${n} dingen wachten op je:`,
+      }),
+    whenDone: (said: string) => `Schrijf ‘${said}’ als je het gedaan hebt.`,
+  },
   bots: {
+    voiceMessage: 'Spraakbericht',
+    record: 'Spraakbericht opnemen',
+    stopRecording: 'Spraakbericht versturen',
+    cancelRecording: 'Spraakbericht weggooien',
+    micDenied:
+      'Fewmail kan de microfoon niet gebruiken. Sta hem toe in de site-instellingen van je browser.',
+    hearFailed: 'Dat verstond ik niet. Probeer het opnieuw of typ het.',
     profile: 'Wat ik doe',
     closeProfile: 'Sluiten',
     since: (date: string) => `Actief sinds ${date}`,
@@ -1216,7 +1265,7 @@ export const nl: Messages = {
         },
         {
           answer:
-            'Het schrijft concepten voor je, maar verstuurt er nooit zelf een. Elk concept wacht in de chat van zijn bot op je goedkeuring, en vergelijkbare kun je in één keer goedkeuren.',
+            'Hij schrijft ze voor je, maar verstuurt er nooit zelf een. Elk concept wacht in de chat van zijn bot tot je ja zegt, in woorden of met je stem, en elke verzending heeft een eigen ja nodig.',
           question: 'Kan het automatisch e-mails beantwoorden?',
         },
         {
@@ -1269,7 +1318,7 @@ export const nl: Messages = {
       noFreePlan: 'Geen gratis abonnement',
       ours: {
         ask: 'In Pro',
-        home: 'Live, in één keer goed te keuren, gratis',
+        home: 'Live, beantwoord in woorden, gratis',
         drafts: 'In jouw stijl, pas verstuurd als jij akkoord geeft, in Pro',
         followUps: 'Automatisch, bij mail die een antwoord verwacht',
         handOver: 'De agent werkt het af tot het doel, in Pro',
@@ -1469,7 +1518,7 @@ export const nl: Messages = {
           problem: 'Duizenden e-mails die niemand ooit gaat lezen.',
         },
         {
-          fix: 'Antwoorden staan al klaar, in jouw stijl en in hun taal. Vergelijkbare keur je samen goed met ⇧⏎, en je kunt ze nog steeds allemaal nakijken.',
+          fix: 'Antwoorden zijn vooraf geschreven, in jouw stem en in hun taal. Elk gaat de deur uit als jij het zegt, in woorden of met je stem.',
           problem: 'Om middernacht nog e-mail beantwoorden.',
         },
         {
@@ -1539,7 +1588,6 @@ export const nl: Messages = {
         lead: 'Het archiveert de ruis, meldt je af voor wat je nooit opent en houdt oplichters buiten de deur. Alles wat het doet, wordt met de reden opgeschreven, zodat je het kunt nakijken.',
         title: 'Fewmail leest elke e-mail.',
       },
-      remind: 'Herinner me op 19 nov.',
       remindPlan: 'Zet hem bij je rekeningen en herinnert je op 19 nov.',
       start: 'Gratis starten met Google',
       title: 'E-mail is niet jouw werk.',
@@ -1549,7 +1597,6 @@ export const nl: Messages = {
         slots.count,
         ' ongelezen in je inbox',
       ]) as Rich<'count'>,
-      willDo: 'Wat Fewmail doet',
     },
     nav: {
       assistant: 'AI-e-mailassistent',
@@ -1577,7 +1624,7 @@ export const nl: Messages = {
       },
       emphasis: 'voor elk soort mail.',
       fewmail: {
-        approve: 'Goedkeuren',
+        yes: 'Ja, maak hem',
         ask: 'Facturen van Hetzner: markeer ze als gelezen',
         botName: 'Hetzner-facturen',
         digest: (total: number, people: number) =>
@@ -1586,11 +1633,11 @@ export const nl: Messages = {
             other: (n) => `${n} e-mails`,
           })} in de afgelopen 24 uur. Vooral nieuwsbrieven en meldingen, en maar ${people} van mensen.`,
         proposal:
-          'Hier is de bot. Keur hem goed en hij begint met nieuwe mail.',
+          'Hier is de bot: hij markeert facturen van Hetzner als gelezen en vraagt eerst. Zeg ja en hij begint met nieuwe mail.',
       },
       label: 'Bots',
       later: 'Vier om te weten, niets om te beslissen.',
-      lead: 'Elke bot leest zijn eigen soort mail zodra die binnenkomt en vertelt je in zijn chat wat hij deed en wat op je wacht. Klik ze door, of druk op [ en ].',
+      lead: 'Elke bot leest zijn soort mail zodra die binnenkomt en vertelt in zijn chat wat hij deed en wat op je wacht. Je antwoordt in woorden of met je stem. Klik ze door of druk op [ en ].',
       points: [
         {
           description:
@@ -1604,12 +1651,13 @@ export const nl: Messages = {
         },
         {
           description:
-            'Zeg tegen Fewmail Bot “facturen van Hetzner: markeer ze als gelezen” en keur de bot goed die hij maakt. Pauzeren, aanpassen of verwijderen gaat op dezelfde manier.',
+            'Zeg tegen Fewmail Bot „facturen van Hetzner: markeer ze als gelezen” en zeg ja tegen de bot die hij maakt. Pauzeren, wijzigen of verwijderen gaat net zo.',
           title: 'Maak er een in één zin.',
         },
       ],
       quick:
         'Mira van Growthly is koude acquisitie: een onbekende die iets wil verkopen, en jij hebt haar nooit gemaild.',
+      reply: '1 verstuur, 2 herinner me, 3 sla over',
       settled: {
         remind: 'herinnering ingesteld',
         send: 'antwoord verstuurd',

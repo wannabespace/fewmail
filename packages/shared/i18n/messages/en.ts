@@ -47,7 +47,7 @@ export const en = {
     pending: 'waiting for you',
   },
   agent: {
-    decideOnHome: 'Decide in Fewmail',
+    decideOnHome: "Answer in Fewmail Bot's chat",
     fromAgent: 'The agent asks',
     mcpAsks: (client: string) => `${client} asks through MCP`,
     calendar: (email: string) => `In the calendar of ${email}`,
@@ -755,22 +755,10 @@ export const en = {
   },
   queue: {
     addToCalendar: 'Add to calendar',
-    writeReminder: 'Write a reminder',
     askedByYou: 'Asked by you',
-    approve: 'Approve',
-    delete: 'Delete',
-    draftedInVoice: 'Drafted in your voice',
-    openEmail: 'Open email',
     pick: 'Pick',
     picked: (n: number) => `${n} picked`,
-    send: 'Send',
-    rewrite: 'Rewrite',
     shorterInstruction: 'Make it shorter.',
-    new: 'New',
-    skipStale: 'Skip them',
-    skipped: (n: number) => `Skipped: ${n}`,
-    stale: (n: number) => `Older than a week: ${n}`,
-    skip: 'Skip',
     unpick: 'Unpick',
   },
   reminders: {
@@ -794,7 +782,68 @@ export const en = {
       `New payment details from ${domain}. Confirm by phone before paying.`,
     title: 'Check before you act',
   },
+  decide: {
+    changed: (items: string) =>
+      `${items} changed while you answered: look at it again.`,
+    did: {
+      always_archive: 'a bot archives their mail from now on',
+      always_mark_read: 'a bot marks their mail read from now on',
+      approve: 'done',
+      cancel: 'stopped, it waits for you again',
+      keep: 'kept as usual',
+      rewrite: 'rewrote the reply',
+      shorter: 'made the reply shorter',
+      skip: 'skipped',
+      unsubscribe: 'unsubscribed',
+    },
+    done: (items: string) => `Done: ${items}.`,
+    draft: 'My reply:',
+    failed: (items: string) =>
+      `I could not do it for ${items}: it still waits.`,
+    heard: (text: string) => `Heard: “${text}”.`,
+    hint: 'Answer in words, for example “1 send, 2 skip”.',
+    limit: (count: number, date: string) =>
+      `On the free plan I understand ${count} answers in words a month, and they are used up until ${date}. With a subscription you answer as much as you like, by voice too.`,
+    newSender: (name: string, count: number, opened: number) =>
+      `New from ${name}: ${count} emails in two weeks, opened ${opened}. Unsubscribe, always archive or keep as usual?`,
+    oneByOne: (items: string) =>
+      `I send one email per approval. Which one first: ${items}?`,
+    sending: (to: string) => `Sending to ${to}`,
+    sendingIn: (to: string, seconds: number) =>
+      `Sending to ${to} in ${seconds} s. Write “cancel” to stop it.`,
+    suggestion: (
+      name: string,
+      count: number,
+      effect: 'archive' | 'mark_read'
+    ) =>
+      effect === 'archive'
+        ? `${name} sent ${count} emails this month and none needed you. Make a bot that archives them on its own?`
+        : `${name} sent ${count} emails this month and none needed you. Make a bot that marks them read on its own?`,
+    tidy: (total: number) =>
+      plural('en', total, {
+        one: () => 'Tidy one quiet email as I suggest (archive or mark read)?',
+        other: (count) =>
+          `Tidy ${count} quiet emails as I suggest (archive or mark read)?`,
+      }),
+    unclear: (items: string) =>
+      `I did not get which one you mean: ${items}. Write its number.`,
+    unclearOne: (item: string) =>
+      `I did not get what to do with ${item}: write yes or no.`,
+    waiting: (total: number) =>
+      plural('en', total, {
+        one: () => 'One thing waits for you:',
+        other: (count) => `${count} things wait for you:`,
+      }),
+    whenDone: (said: string) => `Write “${said}” once you have.`,
+  },
   bots: {
+    voiceMessage: 'Voice message',
+    record: 'Record a voice message',
+    stopRecording: 'Send the voice message',
+    cancelRecording: 'Discard the voice message',
+    micDenied:
+      'Fewmail cannot use the microphone. Allow it in your browser’s site settings.',
+    hearFailed: 'I could not make that out. Try again or type it.',
     profile: 'What I do',
     closeProfile: 'Close',
     since: (date: string) => `Working since ${date}`,
@@ -1208,7 +1257,7 @@ export const en = {
         },
         {
           answer:
-            'It drafts them for you, but never sends one on its own. Each draft waits in its bot’s chat for your approval, and similar ones can be approved together.',
+            'It drafts them for you, but never sends one on its own. Each draft waits in its bot’s chat until you say yes, in a word or by voice, and every send needs its own yes.',
           question: 'Can it answer emails automatically?',
         },
         {
@@ -1261,7 +1310,7 @@ export const en = {
       noFreePlan: 'No free plan',
       ours: {
         ask: 'On Pro',
-        home: 'Live, approved in batches, free',
+        home: 'Live, answered in words, free',
         drafts: 'In your voice, sent only when you approve, on Pro',
         followUps: 'Automatic, on mail that expects a reply',
         handOver: 'The agent works it to its goal, on Pro',
@@ -1461,7 +1510,7 @@ export const en = {
           problem: 'Thousands of emails nobody will ever read.',
         },
         {
-          fix: 'Replies are drafted ahead of time, in your voice and in their language. Similar ones are approved together with ⇧⏎, each still yours to check.',
+          fix: 'Replies are drafted ahead of time, in your voice and in their language. Each one goes out when you say so, in a word or by voice.',
           problem: 'Answering email at midnight.',
         },
         {
@@ -1530,7 +1579,6 @@ export const en = {
         lead: 'It archives the noise, unsubscribes you from what you never open and stops the scam at the door. Each thing it does is written down with the reason, so you can check it.',
         title: 'Fewmail reads every one.',
       },
-      remind: 'Remind me Nov 19',
       remindPlan: 'Adds it to your bills and reminds you on Nov 19.',
       start: 'Start free with Google',
       title: 'Email is not your job.',
@@ -1540,7 +1588,6 @@ export const en = {
         slots.count,
         ' unread in your inbox',
       ]) as Rich<'count'>,
-      willDo: 'Fewmail will',
     },
     nav: {
       assistant: 'AI email assistant',
@@ -1565,16 +1612,17 @@ export const en = {
       },
       emphasis: 'each kind of mail.',
       fewmail: {
-        approve: 'Approve',
+        yes: 'Yes, make it',
         ask: 'Invoices from Hetzner: mark them read',
         botName: 'Hetzner invoices',
         digest: (total: number, people: number) =>
           `${total} emails in the last day. Mostly newsletters and notifications, and just ${people} from people.`,
-        proposal: 'Here is the bot. Approve it and it starts with new mail.',
+        proposal:
+          'Here is the bot: it marks invoices from Hetzner read and asks first. Say yes and it starts with new mail.',
       },
       label: 'Bots',
       later: 'Four worth knowing, nothing to decide.',
-      lead: 'Each bot reads its own kind of mail as it arrives and tells you in its chat what it did and what waits for you. Click through them, or press [ and ].',
+      lead: 'Each bot reads its own kind of mail as it arrives and tells you in its chat what it did and what waits for you. You answer in words or by voice. Click through them, or press [ and ].',
       points: [
         {
           description:
@@ -1588,12 +1636,13 @@ export const en = {
         },
         {
           description:
-            'Tell Fewmail Bot “invoices from Hetzner: mark them read” and approve the bot it makes. Pause, change or delete one the same way.',
+            'Tell Fewmail Bot “invoices from Hetzner: mark them read” and say yes to the bot it makes. Pause, change or delete one the same way.',
           title: 'Make one in a sentence.',
         },
       ],
       quick:
         'Mira at Growthly is cold outreach: a stranger pitching, and you never wrote to them.',
+      reply: '1 send, 2 remind me, 3 skip',
       settled: {
         remind: 'reminder set',
         send: 'reply sent',

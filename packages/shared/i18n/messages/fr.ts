@@ -4,7 +4,7 @@ import type { Messages } from './en'
 
 export const fr: Messages = {
   agent: {
-    decideOnHome: 'Décider dans Fewmail',
+    decideOnHome: 'Réponds dans le chat de Fewmail Bot',
     fromAgent: 'L’agent demande',
     mcpAsks: (client: string) => `${client} demande via MCP`,
     calendar: (email: string) => `Dans l’agenda de ${email}`,
@@ -245,6 +245,7 @@ export const fr: Messages = {
             'Les newsletters du jour deviennent un seul résumé par thème, chaque phrase reliée à l’e-mail d’où elle vient.',
           title: 'Les newsletters en un résumé',
         },
+
         bots: {
           description:
             'Décrivez en une phrase ce qui doit arriver à certains e-mails, et cela devient un bot avec son propre chat. Seuls les bots que vous laissez agir le font d’eux-mêmes.',
@@ -274,7 +275,7 @@ export const fr: Messages = {
         },
         {
           answer:
-            'Il rédige les réponses pour vous, mais n’en envoie jamais aucune de lui-même. Chaque brouillon attend votre approbation dans le chat de son bot, et les brouillons similaires peuvent être approuvés ensemble.',
+            'Il les rédige pour toi, mais n’en envoie jamais une seul. Chaque brouillon attend dans le chat de son bot jusqu’à ce que tu dises oui, en mots ou à la voix, et chaque envoi demande son propre oui.',
           question: 'Peut-il répondre aux e-mails automatiquement ?',
         },
         {
@@ -328,7 +329,7 @@ export const fr: Messages = {
       noFreePlan: 'Pas de formule gratuite',
       ours: {
         ask: 'Avec Pro',
-        home: 'En direct, approbation groupée, gratuit',
+        home: 'En direct, tu réponds en mots, gratuit',
         drafts: 'À votre façon, envoyées seulement avec votre accord, avec Pro',
         followUps: 'Automatiques, sur les e-mails qui attendent une réponse',
         handOver: 'L’agent la mène à son but, avec Pro',
@@ -529,7 +530,7 @@ export const fr: Messages = {
           problem: 'Des milliers d’e-mails que personne ne lira jamais.',
         },
         {
-          fix: 'Les réponses sont rédigées à l’avance, à votre façon et dans leur langue. Les réponses semblables s’approuvent ensemble avec ⇧⏎, et chacune reste à vous de vérifier.',
+          fix: 'Les réponses sont rédigées à l’avance, avec ta voix et dans leur langue. Chacune part quand tu le dis, en mots ou à la voix.',
           problem: 'Répondre à ses e-mails à minuit.',
         },
         {
@@ -603,7 +604,6 @@ export const fr: Messages = {
         lead: 'Il archive le bruit, vous désabonne de ce que vous n’ouvrez jamais et arrête l’arnaque à la porte. Chaque action est notée avec sa raison, pour que vous puissiez vérifier.',
         title: 'Fewmail les lit tous.',
       },
-      remind: 'Me le rappeler le 19 nov.',
       remindPlan:
         'Ajouter la facture à vos paiements et vous la rappeler le 19 nov.',
       start: 'Commencer gratuitement avec Google',
@@ -614,7 +614,6 @@ export const fr: Messages = {
         slots.count,
         ' non lus dans votre boîte',
       ]) as Rich<'count'>,
-      willDo: 'Fewmail va',
     },
     nav: {
       assistant: 'Assistant e-mail IA',
@@ -639,7 +638,7 @@ export const fr: Messages = {
       },
       emphasis: 'chaque type d’e-mail.',
       fewmail: {
-        approve: 'Approuver',
+        yes: 'Oui, crée-le',
         ask: 'Factures de Hetzner : marquez-les comme lues',
         botName: 'Factures Hetzner',
         digest: (total: number, people: number) =>
@@ -655,11 +654,11 @@ export const fr: Messages = {
             }
           )}.`,
         proposal:
-          'Voici le bot. Approuvez-le et il commencera avec les nouveaux e-mails.',
+          'Voici le bot : il marque comme lues les factures de Hetzner et demande d’abord. Dis oui et il commence avec le nouveau courrier.',
       },
       label: 'Bots',
       later: 'Quatre choses bonnes à savoir, rien à décider.',
-      lead: 'Chaque bot lit son propre type d’e-mails dès leur arrivée et vous dit dans son chat ce qu’il a fait et ce qui vous attend. Passez de l’un à l’autre, ou appuyez sur [ et ].',
+      lead: 'Chaque bot lit son type de courrier dès qu’il arrive et te dit dans son chat ce qu’il a fait et ce qui t’attend. Tu réponds en mots ou à la voix. Parcours-les d’un clic ou avec [ et ].',
       points: [
         {
           description:
@@ -673,12 +672,13 @@ export const fr: Messages = {
         },
         {
           description:
-            'Dites à Fewmail Bot « factures de Hetzner : marquez-les comme lues » et approuvez le bot qu’il crée. Mettez un bot en pause, modifiez-le ou supprimez-le de la même façon.',
+            'Dis à Fewmail Bot « factures de Hetzner : marque-les comme lues » et dis oui au bot qu’il crée. Mets-en un en pause, modifie-le ou supprime-le de la même façon.',
           title: 'Créez-en un en une phrase.',
         },
       ],
       quick:
         'Mira, de Growthly, fait de la prospection à froid : une inconnue qui vous démarche, et vous ne lui avez jamais écrit.',
+      reply: '1 envoie, 2 rappelle-moi, 3 passe',
       settled: {
         remind: 'rappel programmé',
         send: 'réponse envoyée',
@@ -1235,25 +1235,75 @@ export const fr: Messages = {
   },
   queue: {
     addToCalendar: 'Ajouter à l’agenda',
-    writeReminder: 'Écrire une relance',
-    approve: 'Approuver',
-    delete: 'Supprimer',
     pick: 'Choisir',
     picked: (n: number) => `${n} choisis`,
     unpick: 'Retirer',
     askedByYou: 'Demandé par vous',
-    draftedInVoice: 'Rédigé avec votre style',
-    openEmail: 'Ouvrir l’e-mail',
-    send: 'Envoyer',
-    rewrite: 'Réécrire',
     shorterInstruction: 'Fais plus court.',
-    new: 'Nouveau',
-    skipStale: 'Les passer',
-    skipped: (n: number) => `Passées : ${n}`,
-    stale: (n: number) => `Plus d’une semaine : ${n}`,
-    skip: 'Passer',
+  },
+  decide: {
+    changed: (items: string) =>
+      `${items} a changé pendant ta réponse : regarde à nouveau.`,
+    did: {
+      always_archive: 'désormais un bot archive leurs e-mails',
+      always_mark_read: 'désormais un bot marque leurs e-mails comme lus',
+      approve: 'fait',
+      cancel: 'arrêté, il t’attend à nouveau',
+      keep: 'gardé comme d’habitude',
+      rewrite: 'réponse réécrite',
+      shorter: 'réponse raccourcie',
+      skip: 'ignoré',
+      unsubscribe: 'désabonné',
+    },
+    done: (items: string) => `C’est fait : ${items}.`,
+    draft: 'Ma réponse :',
+    failed: (items: string) =>
+      `Je n’ai pas pu pour ${items} : ça attend toujours.`,
+    heard: (text: string) => `J’ai entendu : « ${text} ».`,
+    hint: 'Réponds avec des mots, par exemple « 1 envoie, 2 ignore ».',
+    limit: (count: number, date: string) =>
+      `Avec l’offre gratuite je comprends ${count} réponses en mots par mois, et elles sont épuisées jusqu’au ${date}. Avec un abonnement tu réponds autant que tu veux, à la voix aussi.`,
+    newSender: (name: string, count: number, opened: number) =>
+      `Nouveau de ${name} : ${plural('fr', count, { one: (n) => `${n} e-mail`, other: (n) => `${n} e-mails` })} en deux semaines, ${opened} ouverts. Se désabonner, toujours archiver ou garder comme d’habitude ?`,
+    oneByOne: (items: string) =>
+      `J’envoie un e-mail par accord. Lequel d’abord : ${items} ?`,
+    sending: (to: string) => `Envoi à ${to}`,
+    sendingIn: (to: string, seconds: number) =>
+      `Envoi à ${to} dans ${seconds} s. Écris « annule » pour l’arrêter.`,
+    suggestion: (
+      name: string,
+      count: number,
+      effect: 'archive' | 'mark_read'
+    ) =>
+      effect === 'archive'
+        ? `${name} : ${plural('fr', count, { one: (n) => `${n} e-mail`, other: (n) => `${n} e-mails` })} ce mois-ci, et aucun n’avait besoin de toi. Créer un bot qui les archive tout seul ?`
+        : `${name} : ${plural('fr', count, { one: (n) => `${n} e-mail`, other: (n) => `${n} e-mails` })} ce mois-ci, et aucun n’avait besoin de toi. Créer un bot qui les marque comme lus tout seul ?`,
+    tidy: (count: number) =>
+      plural('fr', count, {
+        one: (n) =>
+          `Ranger ${n} e-mail calme comme je le propose (archiver ou marquer comme lu) ?`,
+        other: (n) =>
+          `Ranger ${n} e-mails calmes comme je le propose (archiver ou marquer comme lu) ?`,
+      }),
+    unclear: (items: string) =>
+      `Je n’ai pas compris lequel : ${items}. Écris son numéro.`,
+    unclearOne: (item: string) =>
+      `Je n’ai pas compris quoi faire pour ${item} : écris oui ou non.`,
+    waiting: (count: number) =>
+      plural('fr', count, {
+        one: (n) => `${n} chose t’attend :`,
+        other: (n) => `${n} choses t’attendent :`,
+      }),
+    whenDone: (said: string) => `Écris « ${said} » une fois fait.`,
   },
   bots: {
+    voiceMessage: 'Message vocal',
+    record: 'Enregistrer un message vocal',
+    stopRecording: 'Envoyer le message vocal',
+    cancelRecording: 'Supprimer le message vocal',
+    micDenied:
+      'Fewmail ne peut pas utiliser le micro. Autorise-le dans les paramètres du site de ton navigateur.',
+    hearFailed: 'Je n’ai pas compris. Réessaie ou écris-le.',
     profile: 'Ce que je fais',
     closeProfile: 'Fermer',
     since: (date: string) => `Actif depuis le ${date}`,

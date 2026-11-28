@@ -48,7 +48,7 @@ export const zh: Messages = {
   },
   byBot: '按机器人',
   agent: {
-    decideOnHome: '在 Fewmail 中决定',
+    decideOnHome: '请在 Fewmail Bot 的聊天中回复',
     fromAgent: '助手请求',
     mcpAsks: (client: string) => `${client}通过 MCP 请求`,
     calendar: (email: string) => `在 ${email} 的日历中`,
@@ -589,29 +589,68 @@ export const zh: Messages = {
   },
   queue: {
     addToCalendar: '加入日历',
-    writeReminder: '写一封提醒',
-    approve: '批准',
-    delete: '删除',
     pick: '选择',
     picked: (n: number) => `已选 ${n} 项`,
     unpick: '取消选择',
     askedByYou: '你要求的',
-    draftedInVoice: '已用你的语气起草',
-    openEmail: '打开邮件',
-    send: '发送',
-    rewrite: '重写',
     shorterInstruction: '写短一点。',
-    new: '新',
-    skipStale: '全部跳过',
-    skipped: (n: number) => `已跳过 ${n} 项`,
-    stale: (n: number) => `超过一周：${n} 项`,
-    skip: '跳过',
   },
   reminders: {
     followUp: '跟进',
     noReply: '尚未回复',
   },
+  decide: {
+    changed: (items: string) => `你回复时${items}有变化：请再看一遍。`,
+    did: {
+      always_archive: '以后由机器人归档他们的邮件',
+      always_mark_read: '以后由机器人把他们的邮件标为已读',
+      approve: '已完成',
+      cancel: '已停止，它又在等你',
+      keep: '保持原样',
+      rewrite: '已重写回复',
+      shorter: '已缩短回复',
+      skip: '已跳过',
+      unsubscribe: '已退订',
+    },
+    done: (items: string) => `完成：${items}。`,
+    draft: '我的回复：',
+    failed: (items: string) => `${items}没能完成：它仍在等待。`,
+    heard: (text: string) => `听到：“${text}”。`,
+    hint: '用文字回答，例如“1 发送，2 跳过”。',
+    limit: (count: number, date: string) =>
+      `免费版每月我能理解 ${count} 条文字回答，到 ${date} 前已用完。订阅后可以随意回答，也能用语音。`,
+    newSender: (name: string, count: number, opened: number) =>
+      `来自 ${name} 的新发件人：两周 ${plural('zh', count, { other: (n) => `${n} 封邮件` })}，打开了 ${opened} 封。退订、总是归档，还是照常保留？`,
+    oneByOne: (items: string) =>
+      `每次批准我只发一封邮件。先发哪一封：${items}？`,
+    sending: (to: string) => `正在发送给 ${to}`,
+    sendingIn: (to: string, seconds: number) =>
+      `${seconds} 秒后发送给 ${to}。写“取消”可停止。`,
+    suggestion: (
+      name: string,
+      count: number,
+      effect: 'archive' | 'mark_read'
+    ) =>
+      effect === 'archive'
+        ? `${name}：本月 ${plural('zh', count, { other: (n) => `${n} 封邮件` })}，没有一封需要你。要建一个自动归档它们的机器人吗？`
+        : `${name}：本月 ${plural('zh', count, { other: (n) => `${n} 封邮件` })}，没有一封需要你。要建一个自动标为已读的机器人吗？`,
+    tidy: (count: number) =>
+      plural('zh', count, {
+        other: (n) => `按我的建议整理 ${n} 封安静的邮件（归档或标为已读）？`,
+      }),
+    unclear: (items: string) => `没明白你指哪一项：${items}。请写它的编号。`,
+    unclearOne: (item: string) => `没明白要怎么处理${item}：请写“是”或“否”。`,
+    waiting: (count: number) =>
+      plural('zh', count, { other: (n) => `有 ${n} 件事在等你：` }),
+    whenDone: (said: string) => `做完后写“${said}”。`,
+  },
   bots: {
+    voiceMessage: '语音消息',
+    record: '录一条语音消息',
+    stopRecording: '发送语音消息',
+    cancelRecording: '丢弃语音消息',
+    micDenied: 'Fewmail 无法使用麦克风。请在浏览器的网站设置中允许。',
+    hearFailed: '没听清。请再试一次或直接输入。',
     profile: '我在做什么',
     closeProfile: '关闭',
     since: (date: string) => `自 ${date} 起工作`,
@@ -968,7 +1007,7 @@ export const zh: Messages = {
         },
         {
           answer:
-            '它会替你起草回复，但绝不会自己发送。每份草稿都在负责它的机器人的聊天里等你批准，相似的可以一起批准。',
+            '它替你写好回复，但从不自己发送。每份草稿都在它的机器人聊天里等你用文字或语音说“好”，每次发送都需要单独的一句“好”。',
           question: '它能自动回复邮件吗？',
         },
         {
@@ -1021,7 +1060,7 @@ export const zh: Messages = {
       noFreePlan: '无免费方案',
       ours: {
         ask: 'Pro 方案',
-        home: '实时更新，可批量批准，免费',
+        home: '实时，用文字回答，免费',
         drafts: '用你的语气，经你批准才发送，Pro 方案',
         followUps: '对等待回复的邮件自动提醒',
         handOver: '助手一直处理到达成目标，Pro 方案',
@@ -1219,7 +1258,7 @@ export const zh: Messages = {
           problem: '成千上万封没人会读的邮件。',
         },
         {
-          fix: '回复提前起草好，用你的语气，说对方的语言。相似的回复可以用 ⇧⏎ 一起批准，每一封仍由你过目。',
+          fix: '回复提前写好，用你的语气和对方的语言。你用文字或语音说一声，它才一封封发出。',
           problem: '半夜还在回邮件。',
         },
         {
@@ -1287,7 +1326,6 @@ export const zh: Messages = {
         lead: '它归档无用邮件，替你退订从不打开的邮件，把骗局挡在门外。它做的每件事都写明原因，方便你核对。',
         title: 'Fewmail 读完每一封。',
       },
-      remind: '11月19日提醒我',
       remindPlan: '加入你的账单，并在 11月19日提醒你。',
       start: '用 Google 免费开始',
       title: '邮件不该是你的工作。',
@@ -1298,7 +1336,6 @@ export const zh: Messages = {
         slots.count,
         ' 封未读',
       ]) as Rich<'count'>,
-      willDo: 'Fewmail 将会',
     },
     nav: {
       assistant: 'AI 邮件助手',
@@ -1323,16 +1360,17 @@ export const zh: Messages = {
       },
       emphasis: '每类邮件',
       fewmail: {
-        approve: '批准',
+        yes: '好，建吧',
         ask: '来自 Hetzner 的发票标为已读',
         botName: 'Hetzner 发票',
         digest: (total: number, people: number) =>
           `过去一天收到 ${total} 封邮件。大多是订阅邮件和通知，来自真人的只有 ${people} 封。`,
-        proposal: '机器人在这里。批准后，它会从新邮件开始工作。',
+        proposal:
+          '机器人建好了：把 Hetzner 的账单标为已读，并且先问你。说“好”，它就从新邮件开始。',
       },
       label: '机器人',
       later: '四件值得知道的事，不需要你决定。',
-      lead: '每个机器人在邮件到达时读它负责的那类邮件，并在聊天里告诉你它做了什么、什么在等你。逐个点开看看，或按 [ 和 ]。',
+      lead: '每个机器人在邮件到达时阅读自己那类邮件，并在聊天里告诉你它做了什么、什么在等你。你用文字或语音回答。点击切换，或按 [ 和 ]。',
       points: [
         {
           description:
@@ -1346,12 +1384,13 @@ export const zh: Messages = {
         },
         {
           description:
-            '告诉 Fewmail Bot“来自 Hetzner 的发票标为已读”，再批准它创建的机器人就行。暂停、修改或删除也一样。',
+            '对 Fewmail Bot 说“Hetzner 的账单：标为已读”，再对它建好的机器人说“好”。暂停、修改或删除也一样。',
           title: '一句话就能创建一个。',
         },
       ],
       quick:
         'Growthly 的 Mira 发的是陌生开发信：素不相识的人来推销，你也从没给对方写过信。',
+      reply: '1 发送，2 提醒我，3 跳过',
       settled: {
         remind: '已设提醒',
         send: '回复已发送',

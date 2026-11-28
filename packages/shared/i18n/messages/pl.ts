@@ -47,7 +47,7 @@ export const pl: Messages = {
     pending: 'czeka na ciebie',
   },
   agent: {
-    decideOnHome: 'Zdecyduj w Fewmail',
+    decideOnHome: 'Odpowiedz w czacie Fewmail Bot',
     fromAgent: 'Prosi agent',
     mcpAsks: (client: string) => `${client} prosi przez MCP`,
     calendar: (email: string) => `W kalendarzu ${email}`,
@@ -781,23 +781,11 @@ export const pl: Messages = {
   },
   queue: {
     addToCalendar: 'Dodaj do kalendarza',
-    writeReminder: 'Napisz przypomnienie',
-    approve: 'Zatwierdź',
-    delete: 'Usuń',
     pick: 'Wybierz',
     picked: (n: number) => `Wybrane: ${n}`,
     unpick: 'Odznacz',
     askedByYou: 'Na twoją prośbę',
-    draftedInVoice: 'Napisane twoim głosem',
-    openEmail: 'Otwórz e-mail',
-    send: 'Wyślij',
-    rewrite: 'Przepisz',
     shorterInstruction: 'Skróć to.',
-    new: 'Nowe',
-    skipStale: 'Pomiń je',
-    skipped: (n: number) => `Pominięte: ${n}`,
-    stale: (n: number) => `Starsze niż tydzień: ${n}`,
-    skip: 'Pomiń',
   },
   reminders: {
     followUp: 'Przypomnij się',
@@ -820,7 +808,74 @@ export const pl: Messages = {
       `Nowe dane do płatności od ${domain}. Potwierdź telefonicznie przed zapłatą.`,
     title: 'Sprawdź, zanim zareagujesz',
   },
+  decide: {
+    changed: (items: string) =>
+      `${items}: zmieniło się, gdy odpowiadałeś. Spójrz jeszcze raz.`,
+    did: {
+      always_archive: 'od teraz bot archiwizuje ich maile',
+      always_mark_read: 'od teraz bot oznacza ich maile jako przeczytane',
+      approve: 'zrobione',
+      cancel: 'zatrzymane, znów czeka na ciebie',
+      keep: 'zostawione jak jest',
+      rewrite: 'odpowiedź napisana od nowa',
+      shorter: 'odpowiedź skrócona',
+      skip: 'pominięte',
+      unsubscribe: 'wypisano',
+    },
+    done: (items: string) => `Gotowe: ${items}.`,
+    draft: 'Moja odpowiedź:',
+    failed: (items: string) => `Nie udało się dla ${items}: wciąż czeka.`,
+    heard: (text: string) => `Usłyszałem: „${text}”.`,
+    hint: 'Odpowiadaj słowami, na przykład „1 wyślij, 2 pomiń”.',
+    limit: (count: number, date: string) =>
+      `W darmowym planie rozumiem ${count} odpowiedzi słowami miesięcznie i do ${date} się skończyły. Z subskrypcją odpowiadasz, ile chcesz, także głosem.`,
+    newSender: (name: string, count: number, opened: number) =>
+      `Nowe od ${name}: ${plural('pl', count, { one: (n) => `${n} mail`, few: (n) => `${n} maile`, many: (n) => `${n} maili`, other: (n) => `${n} maila` })} w dwa tygodnie, otwarte ${opened}. Wypisać się, zawsze archiwizować czy zostawić jak jest?`,
+    oneByOne: (items: string) =>
+      `Wysyłam jeden mail na jedną zgodę. Który najpierw: ${items}?`,
+    sending: (to: string) => `Wysyłam do ${to}`,
+    sendingIn: (to: string, seconds: number) =>
+      `Wysyłam do ${to} za ${seconds} s. Napisz „anuluj”, żeby zatrzymać.`,
+    suggestion: (
+      name: string,
+      count: number,
+      effect: 'archive' | 'mark_read'
+    ) =>
+      effect === 'archive'
+        ? `${name}: ${plural('pl', count, { one: (n) => `${n} mail`, few: (n) => `${n} maile`, many: (n) => `${n} maili`, other: (n) => `${n} maila` })} w tym miesiącu i żaden cię nie potrzebował. Zrobić bota, który sam je archiwizuje?`
+        : `${name}: ${plural('pl', count, { one: (n) => `${n} mail`, few: (n) => `${n} maile`, many: (n) => `${n} maili`, other: (n) => `${n} maila` })} w tym miesiącu i żaden cię nie potrzebował. Zrobić bota, który sam oznacza je jako przeczytane?`,
+    tidy: (count: number) =>
+      plural('pl', count, {
+        one: (n) =>
+          `Uporządkować ${n} cichy mail, jak proponuję (archiwum lub przeczytane)?`,
+        few: (n) =>
+          `Uporządkować ${n} ciche maile, jak proponuję (archiwum lub przeczytane)?`,
+        many: (n) =>
+          `Uporządkować ${n} cichych maili, jak proponuję (archiwum lub przeczytane)?`,
+        other: (n) =>
+          `Uporządkować ${n} cichego maila, jak proponuję (archiwum lub przeczytane)?`,
+      }),
+    unclear: (items: string) =>
+      `Nie zrozumiałem, o którą sprawę chodzi: ${items}. Napisz jej numer.`,
+    unclearOne: (item: string) =>
+      `Nie zrozumiałem, co zrobić z ${item}: napisz tak albo nie.`,
+    waiting: (count: number) =>
+      plural('pl', count, {
+        one: (n) => `Czeka na ciebie ${n} sprawa:`,
+        few: (n) => `Czekają na ciebie ${n} sprawy:`,
+        many: (n) => `Czeka na ciebie ${n} spraw:`,
+        other: (n) => `Czeka na ciebie ${n} sprawy:`,
+      }),
+    whenDone: (said: string) => `Napisz „${said}”, gdy to zrobisz.`,
+  },
   bots: {
+    voiceMessage: 'Wiadomość głosowa',
+    record: 'Nagraj wiadomość głosową',
+    stopRecording: 'Wyślij wiadomość głosową',
+    cancelRecording: 'Odrzuć wiadomość głosową',
+    micDenied:
+      'Fewmail nie ma dostępu do mikrofonu. Zezwól na niego w ustawieniach strony w przeglądarce.',
+    hearFailed: 'Nie udało się zrozumieć. Spróbuj ponownie albo napisz.',
     profile: 'Co robię',
     closeProfile: 'Zamknij',
     since: (date: string) => `Działa od ${date}`,
@@ -1256,7 +1311,7 @@ export const pl: Messages = {
         },
         {
           answer:
-            'Pisze dla ciebie szkice, ale nigdy nie wysyła ich sam. Każdy szkic czeka na twoją zgodę w czacie swojego bota, a podobne możesz zatwierdzić razem.',
+            'Pisze je za ciebie, ale nigdy nie wysyła sam. Każdy szkic czeka w czacie swojego bota, aż powiesz „tak”, słowem albo głosem, a każda wysyłka potrzebuje osobnego „tak”.',
           question: 'Czy może odpowiadać na maile automatycznie?',
         },
         {
@@ -1309,7 +1364,7 @@ export const pl: Messages = {
       noFreePlan: 'Brak darmowego planu',
       ours: {
         ask: 'W Pro',
-        home: 'Na żywo, zatwierdzanie hurtem, za darmo',
+        home: 'Na żywo, odpowiadasz słowami, za darmo',
         drafts: 'Twoim głosem, wysyłane dopiero po twojej zgodzie, w Pro',
         followUps: 'Automatyczne, przy mailach czekających na odpowiedź',
         handOver: 'Agent doprowadza go do celu, w Pro',
@@ -1509,7 +1564,7 @@ export const pl: Messages = {
           problem: 'Tysiące maili, których nikt nigdy nie przeczyta.',
         },
         {
-          fix: 'Odpowiedzi są gotowe z wyprzedzeniem, twoim głosem i w ich języku. Podobne zatwierdzasz razem przez ⇧⏎, a każdą wciąż możesz sprawdzić.',
+          fix: 'Odpowiedzi są napisane z wyprzedzeniem, twoim głosem i w języku rozmówcy. Każda wychodzi, gdy powiesz, słowem albo głosem.',
           problem: 'Odpisywanie na maile o północy.',
         },
         {
@@ -1580,7 +1635,6 @@ export const pl: Messages = {
         lead: 'Archiwizuje szum, wypisuje cię z tego, czego nigdy nie otwierasz, i zatrzymuje oszustów za drzwiami. Każdy jego krok jest zapisany z powodem, więc możesz go sprawdzić.',
         title: 'Fewmail czyta każdy mail.',
       },
-      remind: 'Przypomnij 19 listopada',
       remindPlan: 'Doda ją do rachunków i przypomni ci 19 listopada.',
       start: 'Zacznij za darmo z Google',
       title: 'Poczta to nie twoja praca.',
@@ -1590,7 +1644,6 @@ export const pl: Messages = {
         'Nieprzeczytane w skrzynce: ',
         slots.count,
       ]) as Rich<'count'>,
-      willDo: 'Fewmail zrobi',
     },
     nav: {
       assistant: 'Asystent poczty AI',
@@ -1618,7 +1671,7 @@ export const pl: Messages = {
       },
       emphasis: 'dla każdego rodzaju poczty.',
       fewmail: {
-        approve: 'Zatwierdź',
+        yes: 'Tak, utwórz',
         ask: 'Faktury od Hetznera: oznaczaj jako przeczytane',
         botName: 'Faktury Hetzner',
         digest: (total: number, people: number) =>
@@ -1628,11 +1681,12 @@ export const pl: Messages = {
             many: (n) => `${n} maili`,
             other: (n) => `${n} maila`,
           })} z ostatniej doby. Głównie newslettery i powiadomienia, a od ludzi tylko ${people}.`,
-        proposal: 'Oto bot. Zatwierdź go, a zacznie od nowej poczty.',
+        proposal:
+          'Oto bot: oznacza faktury od Hetzner jako przeczytane i najpierw pyta. Powiedz „tak”, a zacznie od nowej poczty.',
       },
       label: 'Boty',
       later: 'Cztery warte uwagi, nic do decyzji.',
-      lead: 'Każdy bot czyta swój rodzaj poczty, gdy tylko przychodzi, i w swoim czacie mówi, co zrobił i co czeka na ciebie. Przeklikaj je albo naciskaj [ i ].',
+      lead: 'Każdy bot czyta swój rodzaj poczty, gdy przychodzi, i pisze w swoim czacie, co zrobił i co czeka na ciebie. Odpowiadasz słowami albo głosem. Przełączaj je kliknięciem albo klawiszami [ i ].',
       points: [
         {
           description:
@@ -1646,12 +1700,13 @@ export const pl: Messages = {
         },
         {
           description:
-            'Napisz do Fewmail Bot „faktury od Hetznera: oznaczaj jako przeczytane” i zatwierdź bota, którego zrobi. Tak samo wstrzymasz, zmienisz albo usuniesz każdego z nich.',
+            'Napisz do Fewmail Bot „faktury od Hetzner: oznaczaj jako przeczytane” i powiedz „tak” botowi, którego utworzy. Tak samo go wstrzymasz, zmienisz albo usuniesz.',
           title: 'Zrób bota jednym zdaniem.',
         },
       ],
       quick:
         'Mira z Growthly to zimna oferta: obca osoba coś sprzedaje, a ty nigdy do niej nie pisałeś.',
+      reply: '1 wyślij, 2 przypomnij, 3 pomiń',
       settled: {
         remind: 'przypomnienie ustawione',
         send: 'odpowiedź wysłana',

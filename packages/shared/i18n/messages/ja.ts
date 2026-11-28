@@ -48,7 +48,7 @@ export const ja: Messages = {
   },
   byBot: 'ボットによる',
   agent: {
-    decideOnHome: 'Fewmail で決める',
+    decideOnHome: 'Fewmail Bot のチャットで返信してください',
     fromAgent: 'エージェントからの確認',
     mcpAsks: (client: string) => `${client}が MCP 経由で依頼しています`,
     calendar: (email: string) => `${email} のカレンダー`,
@@ -601,29 +601,73 @@ export const ja: Messages = {
   },
   queue: {
     addToCalendar: 'カレンダーに追加',
-    writeReminder: 'リマインドを書く',
-    approve: '承認',
-    delete: '削除',
     pick: '選択',
     picked: (n: number) => `${n}件を選択中`,
     unpick: '選択解除',
     askedByYou: 'あなたの依頼',
-    draftedInVoice: 'あなたらしい文面で下書きしました',
-    openEmail: 'メールを開く',
-    send: '送信',
-    rewrite: '書き直す',
     shorterInstruction: 'もっと短くしてください。',
-    new: '新着',
-    skipStale: 'まとめてスキップ',
-    skipped: (n: number) => `${n}件をスキップ`,
-    stale: (n: number) => `1週間以上前: ${n}件`,
-    skip: 'スキップ',
   },
   reminders: {
     followUp: 'フォローアップ',
     noReply: 'まだ返信なし',
   },
+  decide: {
+    changed: (items: string) =>
+      `返信のあいだに${items}が変わりました。もう一度見てください。`,
+    did: {
+      always_archive: 'これからはボットがアーカイブします',
+      always_mark_read: 'これからはボットが既読にします',
+      approve: '完了',
+      cancel: '止めました。また待っています',
+      keep: 'いつも通りにしました',
+      rewrite: '返信を書き直しました',
+      shorter: '返信を短くしました',
+      skip: 'スキップしました',
+      unsubscribe: '配信停止しました',
+    },
+    done: (items: string) => `完了: ${items}。`,
+    draft: '返信案:',
+    failed: (items: string) => `${items}はできませんでした。まだ待っています。`,
+    heard: (text: string) => `聞き取り:「${text}」。`,
+    hint: '言葉で答えてください。例:「1 送って、2 スキップ」。',
+    limit: (count: number, date: string) =>
+      `無料プランでは言葉での返答を月${count}回まで理解します。${date}まで使い切りました。サブスクリプションなら音声でも好きなだけ答えられます。`,
+    newSender: (name: string, count: number, opened: number) =>
+      `${name}から新着: 2週間で${plural('ja', count, { other: (n) => `${n}通` })}、開封${opened}通。配信停止、常にアーカイブ、いつも通りのどれにしますか?`,
+    oneByOne: (items: string) =>
+      `承認1回につき1通ずつ送ります。どれから: ${items}?`,
+    sending: (to: string) => `${to}に送信中`,
+    sendingIn: (to: string, seconds: number) =>
+      `${seconds}秒後に${to}へ送信します。止めるには「キャンセル」と書いてください。`,
+    suggestion: (
+      name: string,
+      count: number,
+      effect: 'archive' | 'mark_read'
+    ) =>
+      effect === 'archive'
+        ? `${name}: 今月${plural('ja', count, { other: (n) => `${n}通` })}、どれもあなたを必要としませんでした。自動でアーカイブするボットを作りますか?`
+        : `${name}: 今月${plural('ja', count, { other: (n) => `${n}通` })}、どれもあなたを必要としませんでした。自動で既読にするボットを作りますか?`,
+    tidy: (count: number) =>
+      plural('ja', count, {
+        other: (n) =>
+          `静かなメール${n}通を提案どおりに片付けますか(アーカイブまたは既読)?`,
+      }),
+    unclear: (items: string) =>
+      `どれのことか分かりませんでした: ${items}。番号を書いてください。`,
+    unclearOne: (item: string) =>
+      `${item} をどうするか分かりませんでした。「はい」か「いいえ」と書いてください。`,
+    waiting: (count: number) =>
+      plural('ja', count, { other: (n) => `${n}件があなたを待っています:` }),
+    whenDone: (said: string) => `済んだら「${said}」と書いてください。`,
+  },
   bots: {
+    voiceMessage: '音声メッセージ',
+    record: '音声メッセージを録音',
+    stopRecording: '音声メッセージを送信',
+    cancelRecording: '音声メッセージを破棄',
+    micDenied:
+      'Fewmailはマイクを使えません。ブラウザのサイト設定で許可してください。',
+    hearFailed: '聞き取れませんでした。もう一度話すか、入力してください。',
     profile: '担当していること',
     closeProfile: '閉じる',
     since: (date: string) => `${date}から稼働中`,
@@ -1004,7 +1048,7 @@ export const ja: Messages = {
         },
         {
           answer:
-            '返信を下書きしますが、自分から送信することはありません。下書きはすべて担当ボットのチャットであなたの承認を待ち、似たものはまとめて承認できます。',
+            '返信は代わりに書きますが、自分から送ることはありません。下書きはあなたが言葉か声で「はい」と言うまでボットのチャットで待ち、送信はそれぞれに「はい」が必要です。',
           question: 'メールに自動で返信できますか？',
         },
         {
@@ -1057,7 +1101,7 @@ export const ja: Messages = {
       noFreePlan: '無料プランなし',
       ours: {
         ask: 'Pro で',
-        home: 'リアルタイムで更新、まとめて承認、無料',
+        home: 'リアルタイム、言葉で答える、無料',
         drafts: 'あなたの口調で。送信は承認したときだけ、Pro で',
         followUps: '返信を待っているメールに自動で',
         handOver: 'エージェントが目的まで進める、Pro で',
@@ -1256,7 +1300,7 @@ export const ja: Messages = {
           problem: '誰も読むことのない何千通ものメール。',
         },
         {
-          fix: '返信は前もって、あなたの口調と相手の言語で下書きされます。似た返信は ⇧⏎ でまとめて承認でき、一通ずつ確認もできます。',
+          fix: '返信は前もって、あなたの口調で相手の言語で書かれます。言葉か声であなたが言ったときに、一通ずつ送られます。',
           problem: '真夜中のメール返信。',
         },
         {
@@ -1331,7 +1375,6 @@ export const ja: Messages = {
         lead: 'ノイズはアーカイブし、開かないメルマガは配信停止し、詐欺は入口で止めます。やったことにはすべて理由が書き残されるので、あとから確認できます。',
         title: 'Fewmail が、すべて読みます。',
       },
-      remind: '11月19日にリマインド',
       remindPlan: '請求の一覧に追加して、11月19日にお知らせします。',
       start: 'Google で無料で始める',
       title: 'メールは、あなたの仕事じゃない。',
@@ -1342,7 +1385,6 @@ export const ja: Messages = {
         slots.count,
         ' 件',
       ]) as Rich<'count'>,
-      willDo: 'Fewmail がすること',
     },
     nav: {
       assistant: 'AI メールアシスタント',
@@ -1367,17 +1409,17 @@ export const ja: Messages = {
       },
       emphasis: 'メールの種類ごとに',
       fewmail: {
-        approve: '承認',
+        yes: 'はい、作って',
         ask: 'Hetzner からの請求書は既読にして',
         botName: 'Hetzner の請求書',
         digest: (total: number, people: number) =>
           `過去 1 日のメールは ${total} 通。ほとんどがメルマガと通知で、人からのメールは ${people} 通だけです。`,
         proposal:
-          'ボットができました。承認すると、新着メールから動き始めます。',
+          'ボットができました：Hetzner の請求書を既読にし、先に確認します。「はい」と言えば新しいメールから始めます。',
       },
       label: 'ボット',
       later: '知っておきたいことが 4 つ。判断はいりません。',
-      lead: 'ボットはそれぞれ担当のメールを届いたそばから読み、何をしたか、何があなたを待っているかをチャットで伝えます。クリックして切り替えるか、[ と ] を押してください。',
+      lead: '各ボットは届いた自分の種類のメールを読み、何をしたか、何があなたを待っているかをチャットで伝えます。あなたは言葉か声で答えます。クリックするか [ と ] で切り替えてください。',
       points: [
         {
           description:
@@ -1391,12 +1433,13 @@ export const ja: Messages = {
         },
         {
           description:
-            'Fewmail Bot に「Hetzner からの請求書は既読にして」と伝え、できたボットを承認するだけ。一時停止、変更、削除も同じように頼めます。',
+            'Fewmail Bot に「Hetzner の請求書：既読にして」と伝え、作られたボットに「はい」と言うだけ。一時停止、変更、削除も同じように。',
           title: '一文でひとつ作れます。',
         },
       ],
       quick:
         'Growthly の Mira からは営業メールです。知らない相手からの売り込みで、あなたからは一度も連絡していません。',
+      reply: '1 送って、2 リマインドして、3 スキップ',
       settled: {
         remind: 'リマインダー設定済み',
         send: '返信を送信済み',

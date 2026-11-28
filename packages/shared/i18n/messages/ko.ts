@@ -48,7 +48,7 @@ export const ko: Messages = {
   },
   byBot: '봇에 따라',
   agent: {
-    decideOnHome: 'Fewmail에서 결정하기',
+    decideOnHome: 'Fewmail Bot 채팅에서 답해 주세요',
     fromAgent: '에이전트가 요청함',
     mcpAsks: (client: string) => `${client}이(가) MCP로 요청합니다`,
     calendar: (email: string) => `${email}의 캘린더`,
@@ -601,29 +601,74 @@ export const ko: Messages = {
   },
   queue: {
     addToCalendar: '캘린더에 추가',
-    writeReminder: '리마인더 쓰기',
-    approve: '승인',
-    delete: '삭제',
     pick: '선택',
     picked: (n: number) => `${n}개 선택됨`,
     unpick: '선택 해제',
     askedByYou: '요청하신 답장',
-    draftedInVoice: '내 말투로 작성한 초안',
-    openEmail: '메일 열기',
-    send: '보내기',
-    rewrite: '다시 쓰기',
     shorterInstruction: '더 짧게 써 줘.',
-    new: '새 항목',
-    skipStale: '모두 건너뛰기',
-    skipped: (n: number) => `${n}개 건너뜀`,
-    stale: (n: number) => `일주일 넘음: ${n}개`,
-    skip: '건너뛰기',
   },
   reminders: {
     followUp: '후속 연락',
     noReply: '아직 답장 없음',
   },
+  decide: {
+    changed: (items: string) =>
+      `답하는 동안 ${items}이(가) 바뀌었어요. 다시 확인해 주세요.`,
+    did: {
+      always_archive: '이제 봇이 이 메일을 보관해요',
+      always_mark_read: '이제 봇이 이 메일을 읽음으로 표시해요',
+      approve: '완료',
+      cancel: '멈췄어요, 다시 기다리고 있어요',
+      keep: '평소대로 두었어요',
+      rewrite: '답장을 다시 썼어요',
+      shorter: '답장을 줄였어요',
+      skip: '건너뛰었어요',
+      unsubscribe: '구독 취소했어요',
+    },
+    done: (items: string) => `완료: ${items}.`,
+    draft: '내 답장:',
+    failed: (items: string) =>
+      `${items}은(는) 하지 못했어요. 아직 기다리고 있어요.`,
+    heard: (text: string) => `들은 말: “${text}”.`,
+    hint: '말로 답해 주세요. 예: “1 보내, 2 건너뛰어”.',
+    limit: (count: number, date: string) =>
+      `무료 플랜에서는 말로 된 답을 한 달에 ${count}번 이해해요. ${date}까지 다 썼어요. 구독하면 음성으로도 원하는 만큼 답할 수 있어요.`,
+    newSender: (name: string, count: number, opened: number) =>
+      `${name}에서 새로 옴: 2주 동안 ${plural('ko', count, { other: (n) => `${n}통` })}, ${opened}통 열람. 구독 취소, 항상 보관, 평소대로 중 무엇으로 할까요?`,
+    oneByOne: (items: string) =>
+      `승인 한 번에 한 통씩 보내요. 무엇부터: ${items}?`,
+    sending: (to: string) => `${to}에게 보내는 중`,
+    sendingIn: (to: string, seconds: number) =>
+      `${seconds}초 후 ${to}에게 보내요. 멈추려면 “취소”라고 쓰세요.`,
+    suggestion: (
+      name: string,
+      count: number,
+      effect: 'archive' | 'mark_read'
+    ) =>
+      effect === 'archive'
+        ? `${name}: 이번 달 ${plural('ko', count, { other: (n) => `${n}통` })}, 모두 당신이 필요 없었어요. 알아서 보관하는 봇을 만들까요?`
+        : `${name}: 이번 달 ${plural('ko', count, { other: (n) => `${n}통` })}, 모두 당신이 필요 없었어요. 알아서 읽음 표시하는 봇을 만들까요?`,
+    tidy: (count: number) =>
+      plural('ko', count, {
+        other: (n) =>
+          `조용한 메일 ${n}통을 제안대로 정리할까요(보관 또는 읽음)?`,
+      }),
+    unclear: (items: string) =>
+      `어느 것인지 모르겠어요: ${items}. 번호를 써 주세요.`,
+    unclearOne: (item: string) =>
+      `${item}을(를) 어떻게 할지 모르겠어요. 네 또는 아니요라고 써 주세요.`,
+    waiting: (count: number) =>
+      plural('ko', count, { other: (n) => `${n}건이 기다리고 있어요:` }),
+    whenDone: (said: string) => `하고 나면 “${said}”라고 써 주세요.`,
+  },
   bots: {
+    voiceMessage: '음성 메시지',
+    record: '음성 메시지 녹음',
+    stopRecording: '음성 메시지 보내기',
+    cancelRecording: '음성 메시지 버리기',
+    micDenied:
+      'Fewmail이 마이크를 사용할 수 없어요. 브라우저의 사이트 설정에서 허용해 주세요.',
+    hearFailed: '알아듣지 못했어요. 다시 말하거나 입력해 주세요.',
     profile: '하는 일',
     closeProfile: '닫기',
     since: (date: string) => `${date}부터 일하는 중`,
@@ -993,7 +1038,7 @@ export const ko: Messages = {
         },
         {
           answer:
-            '답장 초안은 대신 써 주지만, 혼자 보내는 일은 절대 없어요. 초안은 하나하나 담당 봇의 채팅에서 내 승인을 기다리고, 비슷한 초안은 한 번에 승인할 수 있어요.',
+            '답장은 대신 써 주지만 스스로 보내지는 않아요. 초안은 당신이 말이나 음성으로 “응”이라고 할 때까지 봇의 채팅에서 기다리고, 보낼 때마다 따로 “응”이 필요해요.',
           question: '메일에 자동으로 답장할 수 있나요?',
         },
         {
@@ -1046,7 +1091,7 @@ export const ko: Messages = {
       noFreePlan: '무료 요금제 없음',
       ours: {
         ask: 'Pro에서',
-        home: '실시간, 한 번에 승인, 무료',
+        home: '실시간, 말로 답하기, 무료',
         drafts: '내 말투로, 승인할 때만 전송, Pro에서',
         followUps: '답장을 기다리는 메일에 자동으로',
         handOver: '에이전트가 목표까지 처리, Pro에서',
@@ -1244,7 +1289,7 @@ export const ko: Messages = {
           problem: '아무도 읽지 않을 수천 통의 메일.',
         },
         {
-          fix: '답장은 내 말투와 상대의 언어로 미리 써 둬요. 비슷한 답장은 ⇧⏎로 한꺼번에 승인하고, 하나하나 확인할 수도 있어요.',
+          fix: '답장은 미리, 당신의 말투와 상대의 언어로 쓰여요. 말이나 음성으로 당신이 말할 때 하나씩 나가요.',
           problem: '한밤중에 메일 답장하기.',
         },
         {
@@ -1313,7 +1358,6 @@ export const ko: Messages = {
         lead: '쓸모없는 메일은 보관하고, 열지 않는 뉴스레터는 구독을 취소하고, 사기는 문 앞에서 막아요. 한 일마다 이유를 적어 두니 언제든 확인할 수 있어요.',
         title: 'Fewmail이 하나도 빠짐없이 읽어요.',
       },
-      remind: '11월 19일에 알림',
       remindPlan: '청구서 목록에 추가하고 11월 19일에 알려 줘요.',
       start: 'Google로 무료로 시작하기',
       title: '메일은 당신의 일이 아니에요.',
@@ -1324,7 +1368,6 @@ export const ko: Messages = {
         slots.count,
         '개',
       ]) as Rich<'count'>,
-      willDo: 'Fewmail이 할 일',
     },
     nav: {
       assistant: 'AI 이메일 비서',
@@ -1349,16 +1392,17 @@ export const ko: Messages = {
       },
       emphasis: '메일 종류마다',
       fewmail: {
-        approve: '승인',
+        yes: '응, 만들어 줘',
         ask: 'Hetzner 청구서는 읽음 처리해 줘',
         botName: 'Hetzner 청구서',
         digest: (total: number, people: number) =>
           `지난 하루 동안 메일 ${total}통. 대부분 뉴스레터와 알림이고, 사람이 보낸 건 ${people}통뿐이에요.`,
-        proposal: '봇을 만들었어요. 승인하면 새 메일부터 일을 시작해요.',
+        proposal:
+          '봇을 만들었어요: Hetzner 청구서를 읽음으로 표시하고 먼저 물어봐요. “응”이라고 하면 새 메일부터 시작해요.',
       },
       label: '봇',
       later: '알아 두면 좋은 것 네 가지, 결정할 건 없어요.',
-      lead: '봇마다 맡은 종류의 메일을 도착하는 대로 읽고, 무엇을 했는지와 무엇이 나를 기다리는지 채팅으로 알려 줘요. 하나씩 눌러 보거나 [ 와 ] 를 눌러 보세요.',
+      lead: '각 봇은 도착하는 자기 종류의 메일을 읽고, 무엇을 했고 무엇이 당신을 기다리는지 채팅에서 알려 줘요. 당신은 말이나 음성으로 답해요. 클릭하거나 [ 와 ] 를 눌러 둘러보세요.',
       points: [
         {
           description:
@@ -1372,12 +1416,13 @@ export const ko: Messages = {
         },
         {
           description:
-            'Fewmail Bot에게 “Hetzner 청구서는 읽음 처리해 줘”라고 말하고, 만들어 준 봇을 승인하세요. 일시 중지, 수정, 삭제도 같은 방법으로 해요.',
+            'Fewmail Bot에게 “Hetzner 청구서: 읽음으로 표시해 줘”라고 말하고, 만든 봇에 “응”이라고 하세요. 일시 정지, 변경, 삭제도 같은 방법으로.',
           title: '한 문장으로 하나 만들어요.',
         },
       ],
       quick:
         'Growthly의 Mira는 콜드 메일이에요. 모르는 사람의 영업이고, 내가 먼저 연락한 적은 없어요.',
+      reply: '1 보내 줘, 2 알려 줘, 3 건너뛰어',
       settled: {
         remind: '알림 설정됨',
         send: '답장 보냄',
