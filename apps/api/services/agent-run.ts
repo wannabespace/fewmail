@@ -228,7 +228,7 @@ export const askAgent = async (userId: string, text: string) => {
       toolCalls.map(({ toolName }) => toolName)
     ),
   })
-  return { text: answer, waiting: asked.length }
+  return { asked, text: answer }
 }
 
 /** Never changes between messages to one bot, so it is cached with the instructions before it. */

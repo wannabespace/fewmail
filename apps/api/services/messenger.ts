@@ -246,17 +246,23 @@ export const helpReply = (chat: Chat, t: Messages): Reply => ({
   ),
 })
 
-/** The agent's answer; when it left something waiting for a yes, what waits after it, answered here in words like any list. */
+/** The agent's answer; when it left something waiting for a yes, that and only that after it, so a short yes answers what it just asked. */
 const agentReply = async (
   chat: Chat,
   userId: string,
   t: Messages,
-  { text, waiting }: { text: string; waiting: number }
+  { asked, text }: { asked: string[]; text: string }
 ): Promise<Reply> => {
-  const [list] = waiting > 0 ? await queueReplies(chat, userId, t) : []
+  const keys = new Set(asked.map((id) => `card:${id}`))
+  const open = keys.size > 0 ? await openItems(userId, null, t) : []
+  const items = open.filter(({ key }) => keys.has(key))
+  const list = waitingText(t, items, false)
   return {
-    shown: list?.shown,
-    text: [fromMarkdown(chat.channel, text), list?.text]
+    shown: list ? items.map(({ key }) => key) : undefined,
+    text: [
+      fromMarkdown(chat.channel, text),
+      list && fromMarkdown(chat.channel, list),
+    ]
       .filter(Boolean)
       .join('\n\n'),
   }

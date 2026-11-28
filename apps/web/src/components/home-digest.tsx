@@ -1,5 +1,5 @@
 import type { RouterOutputs } from '@fewmail/api/router'
-import { botOfCard, usedPercent } from '@fewmail/shared/agent'
+import { botOfCard, hostOf, usedPercent } from '@fewmail/shared/agent'
 import { formatResetDay } from '@fewmail/shared/i18n/locales'
 import { Spinner } from '@fewmail/ui/components/spinner'
 import { Mail01Icon } from '@hugeicons/core-free-icons'
@@ -127,16 +127,51 @@ export const useBotWaiting = (bot: string) => {
   return data
 }
 
-/** The bot's message about what waits: its lines as the server wrote them, an item about an email with a link that opens it beside the chat, read only. */
+const isQuoted = (line: string | undefined) => !!line?.startsWith('>')
+
+/** The bot's message about what waits: its lines as the server wrote them, a draft as a quote, the email's own link by its host, an item about an email with a link on its first line that opens it beside the chat, read only. */
 export const WaitingText = ({ waiting }: { waiting: Waiting }) => {
   const t = useT()
   const lines = waiting.text?.split('\n') ?? []
   return (
     <div className="flex flex-col gap-1" data-mask>
       {lines.map((line, index) => {
-        const item = waiting.items.find(
-          (each, at) => line === each.text || line === `${at + 1}. ${each.text}`
-        )
+        if (isQuoted(line)) {
+          const end = lines.findIndex(
+            (each, at) => at > index && !isQuoted(each)
+          )
+          return (
+            !isQuoted(lines[index - 1]) && (
+              <blockquote
+                key={index}
+                className="border-foreground/20 border-l-2 pl-3 whitespace-pre-line italic"
+              >
+                {lines
+                  .slice(index, end === -1 ? undefined : end)
+                  .map((each) => each.replace(/^>\s?/u, ''))
+                  .join('\n')}
+              </blockquote>
+            )
+          )
+        }
+        if (/^https?:\/\/\S+$/u.test(line)) {
+          return (
+            <p key={index}>
+              <a
+                href={line}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary hover:underline"
+              >
+                {hostOf(line)}
+              </a>
+            </p>
+          )
+        }
+        const item = waiting.items.find((each, at) => {
+          const [head] = each.text.split('\n')
+          return line === head || line === `${at + 1}. ${head}`
+        })
         return (
           <p key={index}>
             {line}

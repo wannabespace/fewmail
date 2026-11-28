@@ -125,15 +125,15 @@ const consentSnapshot = async (
   return { context, state }
 }
 
-/** The same request again (an MCP client retrying a call) is the card already waiting, or one yes would run it twice. */
-const isWaiting = async (
+/** The same request again (an MCP client retrying a call, the user asking twice) is the card already waiting, or one yes would run it twice. */
+const waitingCard = async (
   tx: Transaction,
   userId: string,
   name: ConsentToolName,
   asked: string
 ) => {
   const pending = await tx
-    .select({ payload: actions.payload })
+    .select({ id: actions.id, payload: actions.payload })
     .from(actions)
     .where(
       and(
@@ -142,10 +142,10 @@ const isWaiting = async (
         eq(actions.status, 'pending')
       )
     )
-  return pending.some(
+  return pending.find(
     ({ payload }) =>
       payload?.tool === name && JSON.stringify(payload.input) === asked
-  )
+  )?.id
 }
 
 /**
@@ -172,12 +172,13 @@ export const proposeConsent = async (
   const { context, state } = await consentSnapshot(userId, name, input)
   const asked = JSON.stringify(input)
   // Two identical calls at the same moment (a client retrying in parallel) must queue here, or both see no card and add one each.
-  const id = await db.transaction(async (tx) => {
+  const { id, isNew } = await db.transaction(async (tx) => {
     await tx.execute(
       sql`select pg_advisory_xact_lock(hashtextextended(${keyedHash(`consent:${userId}:${name}:${asked}`)}, 0))`
     )
-    if (await isWaiting(tx, userId, name, asked)) {
-      return null
+    const waiting = await waitingCard(tx, userId, name, asked)
+    if (waiting) {
+      return { id: waiting, isNew: false }
     }
     const [card] = await tx
       .insert(actions)
@@ -193,12 +194,12 @@ export const proposeConsent = async (
         userId,
       })
       .returning({ id: actions.id })
-    return card?.id ?? null
+    return { id: card?.id ?? null, isNew: !!card }
   })
-  if (id) {
+  if (isNew) {
     await announceChange(userId, ['actions', 'today'])
   }
-  return { id, isNew: !!id, question: t.agent.confirm[name] }
+  return { id, isNew, question: t.agent.confirm[name] }
 }
 
 /**

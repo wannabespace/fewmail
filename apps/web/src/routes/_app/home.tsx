@@ -22,6 +22,7 @@ import {
   BotTimeline,
   NowPart,
   useAskBot,
+  useAskedNow,
   useReadBot,
 } from '~/components/bot-chat'
 import { BotComposer } from '~/components/bot-composer'
@@ -160,6 +161,7 @@ const BotPane = ({
   const t = useT()
   const hasAgent = useHasAgent()
   const waiting = useBotWaiting(bot.bot)
+  const asked = useAskedNow(bot.bot)
   const isBoard = isBoardBot(bot)
   const isNow = bot.bot === 'fewmail' || isBoard || !!waiting?.text
   return (
@@ -228,7 +230,10 @@ const BotPane = ({
                   seen: waiting?.items.length
                     ? {
                         at: waiting.at,
-                        keys: waiting.items.map(({ key }) => key),
+                        keys:
+                          asked.length > 0
+                            ? asked
+                            : waiting.items.map(({ key }) => key),
                       }
                     : undefined,
                 })

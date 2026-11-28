@@ -143,42 +143,64 @@ const inlineOf = (line: string) =>
       )
     )
 
+const markOf = (line: string) => {
+  if (line.startsWith('>')) {
+    return 'quote'
+  }
+  return line.startsWith('- ') ? 'list' : 'text'
+}
+
+/** A paragraph's lines in runs of one kind, so a line that leads into a list or a quote keeps it a list or a quote. */
+const runsOf = (block: string) => {
+  const runs: string[][] = []
+  for (const line of block.split('\n')) {
+    const last = runs.at(-1)
+    if (last?.[0] !== undefined && markOf(last[0]) === markOf(line)) {
+      last.push(line)
+    } else {
+      runs.push([line])
+    }
+  }
+  return runs
+}
+
 /** The answers' little Markdown (`**bold**`, `- ` lists, `> ` quotes) without a Markdown library: Home stays light. */
 const AnswerText = ({ text }: { text: string }) =>
   text.trim() && (
     <PostBubble>
-      {text.split(/\n{2,}/u).map((block, index) => {
-        const lines = block.split('\n')
-        const isQuote = lines.every((line) => line.startsWith('>'))
-        const isList = lines.every((line) => line.startsWith('- '))
-        if (isQuote) {
+      {text
+        .split(/\n{2,}/u)
+        .flatMap(runsOf)
+        .map((lines, index) => {
+          const mark = markOf(lines[0] ?? '')
+          if (mark === 'quote') {
+            return (
+              <blockquote
+                key={index}
+                data-mask
+                className="border-foreground/20 border-l-2 pl-3 italic"
+              >
+                {lines.map((line, at) => (
+                  <p key={at}>{inlineOf(line.replace(/^>\s?/u, ''))}</p>
+                ))}
+              </blockquote>
+            )
+          }
+          if (mark === 'list') {
+            return (
+              <ul key={index} data-mask className="list-disc pl-5">
+                {lines.map((line, at) => (
+                  <li key={at}>{inlineOf(line.slice(2))}</li>
+                ))}
+              </ul>
+            )
+          }
           return (
-            <blockquote
-              key={index}
-              data-mask
-              className="border-foreground/20 border-l-2 pl-3 italic"
-            >
-              {lines.map((line, at) => (
-                <p key={at}>{inlineOf(line.replace(/^>\s?/u, ''))}</p>
-              ))}
-            </blockquote>
+            <p key={index} data-mask className="whitespace-pre-line">
+              {inlineOf(lines.join('\n'))}
+            </p>
           )
-        }
-        if (isList) {
-          return (
-            <ul key={index} data-mask className="list-disc pl-5">
-              {lines.map((line, at) => (
-                <li key={at}>{inlineOf(line.slice(2))}</li>
-              ))}
-            </ul>
-          )
-        }
-        return (
-          <p key={index} data-mask className="whitespace-pre-line">
-            {inlineOf(block)}
-          </p>
-        )
-      })}
+        })}
     </PostBubble>
   )
 
@@ -400,7 +422,8 @@ const ProposalTool = ({ card }: { card: Card }) => {
     <Tool defaultOpen={!!tool}>
       <ToolHeader
         icon={card.message ? Mail01Icon : ZapIcon}
-        isOpenable={!!tool}
+        // The title opens the email: a trigger around it would nest one button in another.
+        isOpenable={!!tool && !card.message}
         title={
           card.message ? (
             <button
@@ -790,6 +813,18 @@ export const useBotChat = (bot: string) => {
       .toReversed()
       .flatMap(({ entries: page }) => page),
   }
+}
+
+/** What a short yes answers on the web: the cards the bot's newest message asked about when it left some waiting (a recap), else nothing and the list of what waits answers. */
+export const useAskedNow = (bot: string) => {
+  const newest = useBotChat(bot).entries.findLast(
+    (entry) => !(entry.type === 'post' && entry.kind === 'message')
+  )
+  return newest?.type === 'post' && newest.kind === 'answer'
+    ? newest.cards
+        .filter(({ action }) => action.status === 'pending')
+        .map(({ action }) => `card:${action.id}`)
+    : []
 }
 
 /** How a bot's chat begins: it says what it looks after and how, in words computed here, so even an empty chat says what the bot is for. */
