@@ -384,10 +384,14 @@ export const waitsForUser = (kind: ActionKind) =>
   !(PROPOSAL_KINDS as readonly string[]).includes(kind)
 
 /** Whose chat a card is in: the bot that made it, else the bot its email matched, else Fewmail's. */
+/** A request in words waits in the chat that asked it, never in the chat of the bot that sorts its email: only there can a "no" reach it. */
 export const botOfCard = (card: {
-  action: { botId: string | null }
+  action: { botId: string | null; kind: ActionKind }
   analysis: { botId: string | null } | null
-}) => card.action.botId ?? card.analysis?.botId ?? 'fewmail'
+}) =>
+  card.action.botId ??
+  (card.action.kind === 'consent' ? null : card.analysis?.botId) ??
+  'fewmail'
 
 /** `message` / `answer`: the chat; `decided`: what the user's words settled, computed (`services/decide.ts`); `nudge`: what the bot said it would come back with (`remind_later`); `no_plan` / `spent` / `limit`: why it could not answer (`limit`: Free's answers in words are used up); `digest`: the bot's report of the day. */
 export const BOT_POST_KINDS = [

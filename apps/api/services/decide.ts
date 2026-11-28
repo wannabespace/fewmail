@@ -135,7 +135,7 @@ const VERB_CRITERIA: Record<DecisionVerb | 'none', string> = {
   rewrite:
     'Write its reply again, saying what the user tells it to say instead',
   shorter: 'Make its reply shorter',
-  skip: 'Skip it: no, leave it, not now, ignore it',
+  skip: 'Skip it: no, cancel it, do not do it, leave it, not now, ignore it',
   unsubscribe: 'Unsubscribe from this sender',
 }
 
@@ -555,7 +555,7 @@ const decidedText = (
     heard: string | null
     oneByOne: string | null
     sending: string[]
-    unclear: string | null
+    unclear: string[]
   }
 ) =>
   [
@@ -565,7 +565,10 @@ const decidedText = (
     said.changed === null ? null : t.decide.changed(said.changed),
     said.failed === null ? null : t.decide.failed(said.failed),
     said.oneByOne === null ? null : t.decide.oneByOne(said.oneByOne),
-    said.unclear === null ? null : t.decide.unclear(said.unclear),
+    said.unclear.length === 1
+      ? t.decide.unclearOne(said.unclear.join(''))
+      : null,
+    said.unclear.length > 1 ? t.decide.unclear(said.unclear.join(', ')) : null,
   ]
     .filter(Boolean)
     .join('\n')
@@ -719,7 +722,7 @@ export const decide = async (
       heard: input.voice && input.heard !== false ? input.text : null,
       oneByOne: oneByOne.length > 0 ? named(oneByOne) : null,
       sending,
-      unclear: unclear.length > 0 ? named(unclear) : null,
+      unclear: unclear.map(label),
     }),
   }
 }

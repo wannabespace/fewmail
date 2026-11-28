@@ -639,6 +639,7 @@ export const zh: Messages = {
         other: (n) => `按我的建议整理 ${n} 封安静的邮件（归档或标为已读）？`,
       }),
     unclear: (items: string) => `没明白你指哪一项：${items}。请写它的编号。`,
+    unclearOne: (item: string) => `没明白要怎么处理${item}：请写“是”或“否”。`,
     waiting: (count: number) =>
       plural('zh', count, { other: (n) => `有 ${n} 件事在等你：` }),
     whenDone: (said: string) => `做完后写“${said}”。`,

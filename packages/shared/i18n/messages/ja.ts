@@ -654,6 +654,8 @@ export const ja: Messages = {
       }),
     unclear: (items: string) =>
       `どれのことか分かりませんでした: ${items}。番号を書いてください。`,
+    unclearOne: (item: string) =>
+      `${item} をどうするか分かりませんでした。「はい」か「いいえ」と書いてください。`,
     waiting: (count: number) =>
       plural('ja', count, { other: (n) => `${n}件があなたを待っています:` }),
     whenDone: (said: string) => `済んだら「${said}」と書いてください。`,

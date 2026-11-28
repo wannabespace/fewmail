@@ -827,6 +827,8 @@ export const id: Messages = {
       }),
     unclear: (items: string) =>
       `Aku tidak paham yang mana: ${items}. Tulis nomornya.`,
+    unclearOne: (item: string) =>
+      `Aku tidak paham harus apa dengan ${item}: tulis ya atau tidak.`,
     waiting: (count: number) =>
       plural('id', count, { other: (n) => `${n} hal menunggumu:` }),
     whenDone: (said: string) => `Tulis “${said}” setelah kamu melakukannya.`,

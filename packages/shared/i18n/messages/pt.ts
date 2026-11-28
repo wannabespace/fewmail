@@ -844,6 +844,8 @@ export const pt: Messages = {
       }),
     unclear: (items: string) =>
       `Não percebi qual queres dizer: ${items}. Escreve o número.`,
+    unclearOne: (item: string) =>
+      `Não percebi o que fazer com ${item}: escreve sim ou não.`,
     waiting: (count: number) =>
       plural('pt', count, {
         one: (n) => `${n} coisa espera por ti:`,

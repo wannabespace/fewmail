@@ -857,6 +857,8 @@ export const pl: Messages = {
       }),
     unclear: (items: string) =>
       `Nie zrozumiałem, o którą sprawę chodzi: ${items}. Napisz jej numer.`,
+    unclearOne: (item: string) =>
+      `Nie zrozumiałem, co zrobić z ${item}: napisz tak albo nie.`,
     waiting: (count: number) =>
       plural('pl', count, {
         one: (n) => `Czeka na ciebie ${n} sprawa:`,

@@ -1287,6 +1287,8 @@ export const fr: Messages = {
       }),
     unclear: (items: string) =>
       `Je n’ai pas compris lequel : ${items}. Écris son numéro.`,
+    unclearOne: (item: string) =>
+      `Je n’ai pas compris quoi faire pour ${item} : écris oui ou non.`,
     waiting: (count: number) =>
       plural('fr', count, {
         one: (n) => `${n} chose t’attend :`,

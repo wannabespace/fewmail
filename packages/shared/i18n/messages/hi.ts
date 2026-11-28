@@ -659,6 +659,8 @@ export const hi: Messages = {
       }),
     unclear: (items: string) =>
       `समझ नहीं आया कि कौन सा: ${items}। उसका नंबर लिखो।`,
+    unclearOne: (item: string) =>
+      `समझ नहीं आया कि ${item} के साथ क्या करूँ: हाँ या नहीं लिखो।`,
     waiting: (count: number) =>
       plural('hi', count, { other: (n) => `${n} काम तुम्हारा इंतज़ार कर रहे हैं:` }),
     whenDone: (said: string) => `कर लेने पर “${said}” लिखो।`,

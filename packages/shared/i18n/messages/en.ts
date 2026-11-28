@@ -827,6 +827,8 @@ export const en = {
       }),
     unclear: (items: string) =>
       `I did not get which one you mean: ${items}. Write its number.`,
+    unclearOne: (item: string) =>
+      `I did not get what to do with ${item}: write yes or no.`,
     waiting: (total: number) =>
       plural('en', total, {
         one: () => 'One thing waits for you:',

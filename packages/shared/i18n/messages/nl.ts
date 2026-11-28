@@ -832,6 +832,8 @@ export const nl: Messages = {
       }),
     unclear: (items: string) =>
       `Ik begreep niet welke je bedoelt: ${items}. Schrijf het nummer.`,
+    unclearOne: (item: string) =>
+      `Ik begreep niet wat ik met ${item} moet doen: schrijf ja of nee.`,
     waiting: (count: number) =>
       plural('nl', count, {
         one: (n) => `${n} ding wacht op je:`,

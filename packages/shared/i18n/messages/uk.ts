@@ -1271,6 +1271,8 @@ export const uk: Messages = {
       }),
     unclear: (items: string) =>
       `Не зрозумів, про яку справу: ${items}. Напиши її номер.`,
+    unclearOne: (item: string) =>
+      `Не зрозумів, що зробити з ${item}: напиши «так» або «ні».`,
     waiting: (count: number) =>
       plural('uk', count, {
         one: (n) => `Чекає на тебе ${n} справа:`,

@@ -819,6 +819,8 @@ export const tr: Messages = {
       }),
     unclear: (items: string) =>
       `Hangisini kastettiğini anlamadım: ${items}. Numarasını yaz.`,
+    unclearOne: (item: string) =>
+      `${item} için ne yapacağımı anlamadım: evet ya da hayır yaz.`,
     waiting: (count: number) =>
       plural('tr', count, { other: (n) => `Seni bekleyen ${n} iş var:` }),
     whenDone: (said: string) => `Yapınca “${said}” yaz.`,

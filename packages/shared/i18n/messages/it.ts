@@ -1282,6 +1282,8 @@ export const it: Messages = {
       }),
     unclear: (items: string) =>
       `Non ho capito quale intendi: ${items}. Scrivi il suo numero.`,
+    unclearOne: (item: string) =>
+      `Non ho capito cosa fare con ${item}: scrivi sì o no.`,
     waiting: (count: number) =>
       plural('it', count, {
         one: (n) => `${n} cosa ti aspetta:`,

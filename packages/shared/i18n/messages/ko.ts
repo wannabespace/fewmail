@@ -655,6 +655,8 @@ export const ko: Messages = {
       }),
     unclear: (items: string) =>
       `어느 것인지 모르겠어요: ${items}. 번호를 써 주세요.`,
+    unclearOne: (item: string) =>
+      `${item}을(를) 어떻게 할지 모르겠어요. 네 또는 아니요라고 써 주세요.`,
     waiting: (count: number) =>
       plural('ko', count, { other: (n) => `${n}건이 기다리고 있어요:` }),
     whenDone: (said: string) => `하고 나면 “${said}”라고 써 주세요.`,
