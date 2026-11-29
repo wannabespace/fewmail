@@ -1255,13 +1255,20 @@ export const it: Messages = {
     failed: (items: string) =>
       `Non ci sono riuscito per ${items}: aspetta ancora.`,
     heard: (text: string) => `Ho sentito: «${text}».`,
-    hint: 'Rispondi a parole, per esempio «1 invia, 2 salta».',
+    hint: (a: string, b: string) =>
+      `Rispondi a parole, per esempio «${a}, ${b}».`,
     limit: (count: number, date: string) =>
       `Nel piano gratuito capisco ${count} risposte a parole al mese, e sono finite fino al ${date}. Con un abbonamento rispondi quanto vuoi, anche a voce.`,
     newSender: (name: string, count: number, opened: number) =>
       `Nuovo da ${name}: ${plural('it', count, { one: (n) => `${n} email`, other: (n) => `${n} email` })} in due settimane, ${opened} aperte. Disiscriversi, archiviare sempre o lasciare come sempre?`,
     oneByOne: (items: string) =>
       `Invio una email per ogni approvazione. Quale prima: ${items}?`,
+    say: {
+      send: 'invia',
+      skip: 'salta',
+      unsubscribe: 'disiscrivimi',
+      yes: 'sì',
+    },
     sending: (to: string) => `Invio a ${to}`,
     sendingIn: (to: string, seconds: number) =>
       `Invio a ${to} tra ${seconds} s. Scrivi «annulla» per fermarlo.`,
@@ -1727,6 +1734,7 @@ export const it: Messages = {
       'Continuo a leggere la posta nuova. Tutto ciò che richiede la tua attenzione comparirà qui.',
     allowanceSpent: (date: string) =>
       `La quota dell’agente di questo mese è finita: riassunti e bozze tornano il ${date}. Fino ad allora continuo ad annotare promesse e scadenze.`,
+    waitingIn: 'Nelle chat:',
     byBots: (n: number) => `I tuoi bot ne hanno gestite ${n}.`,
     decisions: 'Decisioni',
     journal: {

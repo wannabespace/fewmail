@@ -801,13 +801,20 @@ export const en = {
     failed: (items: string) =>
       `I could not do it for ${items}: it still waits.`,
     heard: (text: string) => `Heard: “${text}”.`,
-    hint: 'Answer in words, for example “1 send, 2 skip”.',
+    hint: (a: string, b: string) =>
+      `Answer in words, for example “${a}, ${b}”.`,
     limit: (count: number, date: string) =>
       `On the free plan I understand ${count} answers in words a month, and they are used up until ${date}. With a subscription you answer as much as you like, by voice too.`,
     newSender: (name: string, count: number, opened: number) =>
       `New from ${name}: ${count} emails in two weeks, opened ${opened}. Unsubscribe, always archive or keep as usual?`,
     oneByOne: (items: string) =>
       `I send one email per approval. Which one first: ${items}?`,
+    say: {
+      send: 'send',
+      skip: 'skip',
+      unsubscribe: 'unsubscribe',
+      yes: 'yes',
+    },
     sending: (to: string) => `Sending to ${to}`,
     sendingIn: (to: string, seconds: number) =>
       `Sending to ${to} in ${seconds} s. Write “cancel” to stop it.`,
@@ -1839,6 +1846,7 @@ export const en = {
       'I keep reading new mail, and anything that needs you shows up here.',
     allowanceSpent: (date: string) =>
       `This month’s agent allowance is spent: summaries and drafts come back on ${date}. Until then I still write down promises and last days.`,
+    waitingIn: 'In the chats:',
     byBots: (n: number) => `Your bots took care of ${n}.`,
     decisions: 'Decisions',
     journal: {

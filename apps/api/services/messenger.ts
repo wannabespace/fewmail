@@ -1,6 +1,12 @@
 import { db } from '@fewmail/db'
 import { botMessages } from '@fewmail/db/schema'
-import { parseSkill, readingSpeech, SKILLS } from '@fewmail/shared/agent'
+import {
+  cardPayload,
+  hostOf,
+  parseSkill,
+  readingSpeech,
+  SKILLS,
+} from '@fewmail/shared/agent'
 import type { Messages } from '@fewmail/shared/i18n'
 import { messages } from '@fewmail/shared/i18n'
 import type { Locale } from '@fewmail/shared/i18n/locales'
@@ -113,7 +119,7 @@ export const splitText = (text: string, limit: number) => {
 }
 
 const INLINE =
-  /\*\*(?<bold>.+?)\*\*|(?<![\p{L}\p{N}*_])[*_](?<italic>[^\s*_](?:.*?[^\s*_])?)[*_](?![\p{L}\p{N}*_])/gu
+  /\[(?<label>[^\]]+)\]\((?<url>https?:\/\/[^\s)]+)\)|\*\*(?<bold>.+?)\*\*|(?<![\p{L}\p{N}*_])[*_](?<italic>[^\s*_](?:.*?[^\s*_])?)[*_](?![\p{L}\p{N}*_])/gu
 const QUOTED = /^>\s?/u
 const BULLET = /^\s*[-*]\s+/u
 
@@ -121,16 +127,20 @@ const inline = (channel: Channel, line: string) => {
   let formatted = ''
   let at = 0
   for (const match of line.matchAll(INLINE)) {
-    const { bold, italic = '' } = match.groups ?? {}
+    const { bold, italic = '', label, url } = match.groups ?? {}
     formatted += channel.plain(line.slice(at, match.index))
-    formatted +=
-      bold === undefined ? channel.italic(italic) : channel.bold(bold)
+    if (label && url) {
+      formatted += channel.link(label, url)
+    } else {
+      formatted +=
+        bold === undefined ? channel.italic(italic) : channel.bold(bold)
+    }
     at = match.index + match[0].length
   }
   return formatted + channel.plain(line.slice(at))
 }
 
-/** The agent's Markdown (`agentInstructions` allows bold, italic, `- ` lists and `> ` quotes) in the channel's own formatting. */
+/** The agent's Markdown (`agentInstructions` allows bold, italic, `- ` lists and `> ` quotes) and the links of what waits, in the channel's own formatting. */
 export const fromMarkdown = (channel: Channel, text: string) => {
   const lines: string[] = []
   let quote: string[] = []
@@ -268,8 +278,16 @@ const agentReply = async (
   }
 }
 
-const senderLine = ({ channel }: Chat, { action, message }: QueueItem) =>
-  `${channel.bold(message?.fromName ?? message?.fromEmail ?? 'Fewmail')} · ${channel.plain(message?.subject ?? action.title)}`
+const senderLine = ({ channel }: Chat, { action, message }: QueueItem) => {
+  const { link } = cardPayload(action)
+  return [
+    channel.bold(message?.fromName ?? message?.fromEmail ?? 'Fewmail'),
+    channel.plain(message?.subject ?? action.title),
+    link ? channel.link(hostOf(link.url), link.url) : null,
+  ]
+    .filter(Boolean)
+    .join(' · ')
+}
 
 export const itemReply = (
   chat: Chat,

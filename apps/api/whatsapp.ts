@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
 
+import { hostOf } from '@fewmail/shared/agent'
 import type { Messages } from '@fewmail/shared/i18n'
 import { messages } from '@fewmail/shared/i18n'
 import { Result } from 'better-result'
@@ -59,7 +60,7 @@ const config =
 const channel: Channel = {
   bold: (text) => `*${text}*`,
   italic: (text) => `_${text}_`,
-  link: (text, url) => `${text}\n${url}`,
+  link: (text, url) => (text === hostOf(url) ? url : `${text}\n${url}`),
   name: 'whatsapp',
   plain: (text) => text,
   quote: (lines) => lines.map((line) => `> ${line}`).join('\n'),
@@ -192,7 +193,10 @@ const handle = async (inbound: Inbound) => {
     if (inbound.button) {
       await pressButton(to, userId, inbound.button.payload)
     } else if (inbound.interactive) {
-      await say(to, t.decide.hint)
+      await say(
+        to,
+        t.decide.hint(`1 ${t.decide.say.send}`, `2 ${t.decide.say.skip}`)
+      )
     } else if (audio) {
       await finishPaid(userId, async () => {
         const heard = await hear(userId, () => download(audio.id))

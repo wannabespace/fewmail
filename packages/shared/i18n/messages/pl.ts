@@ -826,13 +826,20 @@ export const pl: Messages = {
     draft: 'Moja odpowiedź:',
     failed: (items: string) => `Nie udało się dla ${items}: wciąż czeka.`,
     heard: (text: string) => `Usłyszałem: „${text}”.`,
-    hint: 'Odpowiadaj słowami, na przykład „1 wyślij, 2 pomiń”.',
+    hint: (a: string, b: string) =>
+      `Odpowiadaj słowami, na przykład „${a}, ${b}”.`,
     limit: (count: number, date: string) =>
       `W darmowym planie rozumiem ${count} odpowiedzi słowami miesięcznie i do ${date} się skończyły. Z subskrypcją odpowiadasz, ile chcesz, także głosem.`,
     newSender: (name: string, count: number, opened: number) =>
       `Nowe od ${name}: ${plural('pl', count, { one: (n) => `${n} mail`, few: (n) => `${n} maile`, many: (n) => `${n} maili`, other: (n) => `${n} maila` })} w dwa tygodnie, otwarte ${opened}. Wypisać się, zawsze archiwizować czy zostawić jak jest?`,
     oneByOne: (items: string) =>
       `Wysyłam jeden mail na jedną zgodę. Który najpierw: ${items}?`,
+    say: {
+      send: 'wyślij',
+      skip: 'pomiń',
+      unsubscribe: 'wypisz mnie',
+      yes: 'tak',
+    },
     sending: (to: string) => `Wysyłam do ${to}`,
     sendingIn: (to: string, seconds: number) =>
       `Wysyłam do ${to} za ${seconds} s. Napisz „anuluj”, żeby zatrzymać.`,
@@ -1911,6 +1918,7 @@ export const pl: Messages = {
       'Dalej czytam nową pocztę, a wszystko, co wymaga twojej uwagi, pojawi się tutaj.',
     allowanceSpent: (date: string) =>
       `Limit agenta na ten miesiąc się skończył: podsumowania i szkice wrócą ${date}. Do tego czasu nadal zapisuję obietnice i terminy.`,
+    waitingIn: 'W czatach:',
     byBots: (n: number) => `Twoje boty zajęły się ${n}.`,
     decisions: 'Decyzje',
     journal: {

@@ -1,5 +1,5 @@
 import type { RouterOutputs } from '@fewmail/api/router'
-import { botOfCard, hostOf, usedPercent } from '@fewmail/shared/agent'
+import { botOfCard, usedPercent } from '@fewmail/shared/agent'
 import { formatResetDay } from '@fewmail/shared/i18n/locales'
 import { Spinner } from '@fewmail/ui/components/spinner'
 import { Mail01Icon } from '@hugeicons/core-free-icons'
@@ -18,32 +18,45 @@ import { client, orpc } from '~/lib/orpc'
 type Today = RouterOutputs['today']['get']
 export type Waiting = RouterOutputs['bots']['waiting']
 
-/** Which chats hold what waits, in words with a link to each: Fewmail's digest speaks for every bot. */
+/** Which chats hold what waits, as a sentence with a link to each: Fewmail's digest speaks for every bot. */
 const WaitingWhere = ({ onOpen }: { onOpen: (bot: string) => void }) => {
+  const t = useT()
+  const locale = useLocale()
   const bots = useBots()
   const waiting = Map.groupBy(useWaiting(), botOfCard)
   const holding = bots.filter(({ bot }) => waiting.has(bot))
   if (holding.length < 2 && !holding.some(({ bot }) => bot !== 'fewmail')) {
     return null
   }
+  const parts = new Intl.ListFormat(locale, {
+    type: 'conjunction',
+  }).formatToParts(holding.map(({ bot }) => bot))
   return (
     <p>
-      {holding.map((bot, index) => (
-        <Fragment key={bot.bot}>
-          {index > 0 && ', '}
-          <button
-            type="button"
-            className="text-primary cursor-pointer underline-offset-2 hover:underline"
-            data-mask={!!bot.own}
-            onClick={() => onOpen(bot.bot)}
-          >
-            {bot.name}
-          </button>{' '}
-          <span className="text-muted-foreground tabular-nums">
-            {waiting.get(bot.bot)?.length}
-          </span>
-        </Fragment>
-      ))}
+      {t.today.waitingIn}{' '}
+      {parts.map((part, index) => {
+        if (part.type === 'literal') {
+          return <Fragment key={index}>{part.value}</Fragment>
+        }
+        const bot = holding.find((each) => each.bot === part.value)
+        return (
+          bot && (
+            <Fragment key={bot.bot}>
+              <button
+                type="button"
+                className="text-primary cursor-pointer underline-offset-2 hover:underline"
+                data-mask={!!bot.own}
+                onClick={() => onOpen(bot.bot)}
+              >
+                {bot.name}
+              </button>{' '}
+              <span className="text-muted-foreground tabular-nums">
+                ({waiting.get(bot.bot)?.length})
+              </span>
+            </Fragment>
+          )
+        )
+      })}
     </p>
   )
 }
@@ -129,7 +142,26 @@ export const useBotWaiting = (bot: string) => {
 
 const isQuoted = (line: string | undefined) => !!line?.startsWith('>')
 
-/** The bot's message about what waits: its lines as the server wrote them, a draft as a quote, the email's own link by its host, an item about an email with a link on its first line that opens it beside the chat, read only. */
+/** The email's own link the server writes inline as `[host](url)`. */
+const linked = (line: string) =>
+  line.split(/(?<link>\[[^\]]+\]\(https?:\/\/[^\s)]+\))/u).map((part, at) => {
+    const link = /^\[(?<label>[^\]]+)\]\((?<url>[^)]+)\)$/u.exec(part)?.groups
+    return link ? (
+      <a
+        key={at}
+        href={link.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-primary hover:underline"
+      >
+        {link.label}
+      </a>
+    ) : (
+      <Fragment key={at}>{part}</Fragment>
+    )
+  })
+
+/** The bot's message about what waits: its lines as the server wrote them, a draft as a quote, the email's own link inline by its host, an item about an email with a button on its line that opens it beside the chat, read only. */
 export const WaitingText = ({ waiting }: { waiting: Waiting }) => {
   const t = useT()
   const lines = waiting.text?.split('\n') ?? []
@@ -154,27 +186,13 @@ export const WaitingText = ({ waiting }: { waiting: Waiting }) => {
             )
           )
         }
-        if (/^https?:\/\/\S+$/u.test(line)) {
-          return (
-            <p key={index}>
-              <a
-                href={line}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary hover:underline"
-              >
-                {hostOf(line)}
-              </a>
-            </p>
-          )
-        }
         const item = waiting.items.find((each, at) => {
           const [head] = each.text.split('\n')
           return line === head || line === `${at + 1}. ${head}`
         })
         return (
           <p key={index}>
-            {line}
+            {linked(line)}
             {item?.threadId && (
               <button
                 type="button"

@@ -5,6 +5,7 @@ import {
   botOfCard,
   cardPayload,
   FREE_DECISIONS,
+  hostOf,
   UNDO_SEND_SECONDS,
 } from '@fewmail/shared/agent'
 import type { ActionKind, ConsentToolName } from '@fewmail/shared/agent'
@@ -61,11 +62,15 @@ type Ref =
 
 /** Something the bot put to the user that a reply in words can settle: what the chat says, and what the reader reads. */
 export interface OpenItem {
+  /** What the user says to it for a yes, in the example under a list; send or a plain yes when not set. */
+  answer?: string
   /** Computed from the kind and the sender's name only: the reader never sees what an email says. */
   cue: string
   key: string
   /** In the numbered list the bot writes; a send in its undo window is not, but "cancel" still reaches it. */
   listed: boolean
+  /** Its entry in the numbered list when shorter than `text`: one line, a draft quoted under it. */
+  line?: string
   ref: Ref
   /** Approving it sends an email: one send per approval. */
   sends: boolean
@@ -164,18 +169,25 @@ export const cardItem = (t: Messages, card: QueueItem): OpenItem => {
   const who = nameOf(message)
   const isReply = action.kind === 'reply'
   const said = approveTitle(t, action)
+  const sends = isReply || tool === 'send_email'
+  const head = [
+    who ? `${who}: ${message?.subject || action.title}` : action.title,
+    link ? `[${hostOf(link.url)}](${link.url})` : null,
+  ]
+    .filter(Boolean)
+    .join(' · ')
+  const draft = isReply && action.detail ? quote(action.detail) : null
   return {
+    answer: link ? said : undefined,
     cue: `${tool ? `request to ${tool}` : `${action.kind} card`}${who ? ` about mail from "${who}"` : ''}; approving it means: ${approveTitle(dictionaries.en, action)}`,
     key: `card:${action.id}`,
     listed: true,
     ref: { id: action.id, kind: action.kind, tool, type: 'card' },
-    sends: isReply || tool === 'send_email',
+    line: [head, draft].filter(Boolean).join('\n'),
+    sends,
     text: [
-      who ? `${who}: ${action.title}` : action.title,
-      isReply && action.detail
-        ? `${t.decide.draft}\n${quote(action.detail)}`
-        : null,
-      link ? link.url : null,
+      head,
+      draft ? `${t.decide.draft}\n${draft}` : null,
       link ? t.decide.whenDone(said) : `${said}?`,
     ]
       .filter(Boolean)
@@ -243,6 +255,7 @@ export const openItems = async (
       .map((card) => cardItem(t, card)),
     ...(tidyIds.length > 0 ? [tidyItem] : []),
     ...senders.map((sender): OpenItem => ({
+      answer: t.decide.say.unsubscribe,
       cue: `new mailing list "${nameOf(sender)}"`,
       key: `sender:${sender.messageId}`,
       listed: true,
@@ -334,10 +347,20 @@ export const waitingText = (t: Messages, items: OpenItem[], hint: boolean) => {
   if (shown.length === 1) {
     return only.text
   }
+  const answerOf = (item: OpenItem) =>
+    item.answer ?? (item.sends ? t.decide.say.send : t.decide.say.yes)
+  const other = shown.find((item) => answerOf(item) !== answerOf(only))
   return [
     t.decide.waiting(shown.length),
-    ...shown.map((item, index) => `${index + 1}. ${item.text}`),
-    hint ? t.decide.hint : null,
+    ...shown.map((item, index) => `${index + 1}. ${item.line ?? item.text}`),
+    hint
+      ? t.decide.hint(
+          `1 ${answerOf(only)}`,
+          other
+            ? `${shown.indexOf(other) + 1} ${answerOf(other)}`
+            : `2 ${t.decide.say.skip}`
+        )
+      : null,
   ]
     .filter(Boolean)
     .join('\n')

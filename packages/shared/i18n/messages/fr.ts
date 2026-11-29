@@ -1260,13 +1260,20 @@ export const fr: Messages = {
     failed: (items: string) =>
       `Je n’ai pas pu pour ${items} : ça attend toujours.`,
     heard: (text: string) => `J’ai entendu : « ${text} ».`,
-    hint: 'Réponds avec des mots, par exemple « 1 envoie, 2 ignore ».',
+    hint: (a: string, b: string) =>
+      `Réponds avec des mots, par exemple « ${a}, ${b} ».`,
     limit: (count: number, date: string) =>
       `Avec l’offre gratuite je comprends ${count} réponses en mots par mois, et elles sont épuisées jusqu’au ${date}. Avec un abonnement tu réponds autant que tu veux, à la voix aussi.`,
     newSender: (name: string, count: number, opened: number) =>
       `Nouveau de ${name} : ${plural('fr', count, { one: (n) => `${n} e-mail`, other: (n) => `${n} e-mails` })} en deux semaines, ${opened} ouverts. Se désabonner, toujours archiver ou garder comme d’habitude ?`,
     oneByOne: (items: string) =>
       `J’envoie un e-mail par accord. Lequel d’abord : ${items} ?`,
+    say: {
+      send: 'envoie',
+      skip: 'ignore',
+      unsubscribe: 'désabonne-moi',
+      yes: 'oui',
+    },
     sending: (to: string) => `Envoi à ${to}`,
     sendingIn: (to: string, seconds: number) =>
       `Envoi à ${to} dans ${seconds} s. Écris « annule » pour l’arrêter.`,
@@ -1745,6 +1752,7 @@ export const fr: Messages = {
       'Je continue à lire les nouveaux e-mails, et ce qui demande votre attention apparaîtra ici.',
     allowanceSpent: (date: string) =>
       `L’enveloppe de l’agent pour ce mois est épuisée : les résumés et brouillons reviennent le ${date}. D’ici là, je note toujours les promesses et les dates limites.`,
+    waitingIn: 'Dans les chats :',
     byBots: (n: number) => `Vos bots ont traité ${n} e-mails.`,
     decisions: 'Décisions',
     journal: {

@@ -817,13 +817,20 @@ export const pt: Messages = {
     draft: 'A minha resposta:',
     failed: (items: string) => `Não consegui com ${items}: ainda espera.`,
     heard: (text: string) => `Ouvi: “${text}”.`,
-    hint: 'Responde por palavras, por exemplo “1 envia, 2 ignora”.',
+    hint: (a: string, b: string) =>
+      `Responde por palavras, por exemplo “${a}, ${b}”.`,
     limit: (count: number, date: string) =>
       `No plano gratuito entendo ${count} respostas por palavras por mês, e acabaram até ${date}. Com uma subscrição respondes quanto quiseres, também por voz.`,
     newSender: (name: string, count: number, opened: number) =>
       `Novo de ${name}: ${plural('pt', count, { one: (n) => `${n} e-mail`, other: (n) => `${n} e-mails` })} em duas semanas, ${opened} abertos. Cancelar a subscrição, arquivar sempre ou manter como sempre?`,
     oneByOne: (items: string) =>
       `Envio um e-mail por aprovação. Qual primeiro: ${items}?`,
+    say: {
+      send: 'envia',
+      skip: 'ignora',
+      unsubscribe: 'cancela a subscrição',
+      yes: 'sim',
+    },
     sending: (to: string) => `A enviar para ${to}`,
     sendingIn: (to: string, seconds: number) =>
       `Envio para ${to} daqui a ${seconds} s. Escreve “cancela” para parar.`,
@@ -1892,6 +1899,7 @@ export const pt: Messages = {
       'Continuo lendo os e-mails novos. Tudo o que precisar da sua atenção aparece aqui.',
     allowanceSpent: (date: string) =>
       `A cota do agente deste mês acabou: resumos e rascunhos voltam em ${date}. Até lá, continuo anotando promessas e prazos.`,
+    waitingIn: 'Nos chats:',
     byBots: (n: number) => `Seus bots cuidaram de ${n}.`,
     decisions: 'Decisões',
     journal: {

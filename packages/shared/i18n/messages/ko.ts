@@ -630,13 +630,19 @@ export const ko: Messages = {
     failed: (items: string) =>
       `${items}은(는) 하지 못했어요. 아직 기다리고 있어요.`,
     heard: (text: string) => `들은 말: “${text}”.`,
-    hint: '말로 답해 주세요. 예: “1 보내, 2 건너뛰어”.',
+    hint: (a: string, b: string) => `말로 답해 주세요. 예: “${a}, ${b}”.`,
     limit: (count: number, date: string) =>
       `무료 플랜에서는 말로 된 답을 한 달에 ${count}번 이해해요. ${date}까지 다 썼어요. 구독하면 음성으로도 원하는 만큼 답할 수 있어요.`,
     newSender: (name: string, count: number, opened: number) =>
       `${name}에서 새로 옴: 2주 동안 ${plural('ko', count, { other: (n) => `${n}통` })}, ${opened}통 열람. 구독 취소, 항상 보관, 평소대로 중 무엇으로 할까요?`,
     oneByOne: (items: string) =>
       `승인 한 번에 한 통씩 보내요. 무엇부터: ${items}?`,
+    say: {
+      send: '보내',
+      skip: '건너뛰어',
+      unsubscribe: '구독 취소해',
+      yes: '응',
+    },
     sending: (to: string) => `${to}에게 보내는 중`,
     sendingIn: (to: string, seconds: number) =>
       `${seconds}초 후 ${to}에게 보내요. 멈추려면 “취소”라고 쓰세요.`,
@@ -1616,6 +1622,7 @@ export const ko: Messages = {
       '새 메일을 계속 읽고 있어요. 확인할 게 생기면 여기에 나타나요.',
     allowanceSpent: (date: string) =>
       `이번 달 에이전트 사용량을 모두 썼어요. 요약과 초안은 ${date}에 다시 돌아와요. 그때까지도 약속과 마감일은 계속 적어 둘게요.`,
+    waitingIn: '채팅별:',
     byBots: (n: number) => `${n}개는 봇이 처리했어요.`,
     decisions: '결정할 일',
     journal: {

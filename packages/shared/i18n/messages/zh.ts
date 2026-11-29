@@ -616,13 +616,19 @@ export const zh: Messages = {
     draft: '我的回复：',
     failed: (items: string) => `${items}没能完成：它仍在等待。`,
     heard: (text: string) => `听到：“${text}”。`,
-    hint: '用文字回答，例如“1 发送，2 跳过”。',
+    hint: (a: string, b: string) => `用文字回答，例如“${a}，${b}”。`,
     limit: (count: number, date: string) =>
       `免费版每月我能理解 ${count} 条文字回答，到 ${date} 前已用完。订阅后可以随意回答，也能用语音。`,
     newSender: (name: string, count: number, opened: number) =>
       `来自 ${name} 的新发件人：两周 ${plural('zh', count, { other: (n) => `${n} 封邮件` })}，打开了 ${opened} 封。退订、总是归档，还是照常保留？`,
     oneByOne: (items: string) =>
       `每次批准我只发一封邮件。先发哪一封：${items}？`,
+    say: {
+      send: '发送',
+      skip: '跳过',
+      unsubscribe: '退订',
+      yes: '好',
+    },
     sending: (to: string) => `正在发送给 ${to}`,
     sendingIn: (to: string, seconds: number) =>
       `${seconds} 秒后发送给 ${to}。写“取消”可停止。`,
@@ -1579,6 +1585,7 @@ export const zh: Messages = {
     allDoneLead: '我会继续读新邮件，需要你处理的事会出现在这里。',
     allowanceSpent: (date: string) =>
       `本月的助手额度已用完：摘要和草稿将于 ${date} 恢复。在此之前，我仍会记下承诺和截止日期。`,
+    waitingIn: '各聊天：',
     byBots: (n: number) => `你的机器人处理了 ${n} 件。`,
     decisions: '待你决定',
     journal: {

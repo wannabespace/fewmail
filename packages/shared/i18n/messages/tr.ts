@@ -794,13 +794,20 @@ export const tr: Messages = {
     draft: 'Yanıtım:',
     failed: (items: string) => `${items} için yapamadım: hâlâ bekliyor.`,
     heard: (text: string) => `Duydum: “${text}”.`,
-    hint: 'Kelimelerle yanıtla, örneğin “1 gönder, 2 atla”.',
+    hint: (a: string, b: string) =>
+      `Kelimelerle yanıtla, örneğin “${a}, ${b}”.`,
     limit: (count: number, date: string) =>
       `Ücretsiz planda ayda ${count} kelimeli yanıtı anlıyorum ve ${date} tarihine kadar bitti. Abonelikle istediğin kadar, sesle de yanıtlarsın.`,
     newSender: (name: string, count: number, opened: number) =>
       `${name} adresinden yeni: iki haftada ${plural('tr', count, { other: (n) => `${n} e-posta` })}, ${opened} açıldı. Abonelikten çık, hep arşivle ya da her zamanki gibi bırak?`,
     oneByOne: (items: string) =>
       `Her onayda bir e-posta gönderiyorum. Önce hangisi: ${items}?`,
+    say: {
+      send: 'gönder',
+      skip: 'atla',
+      unsubscribe: 'abonelikten çık',
+      yes: 'evet',
+    },
     sending: (to: string) => `${to} adresine gönderiliyor`,
     sendingIn: (to: string, seconds: number) =>
       `${seconds} sn sonra ${to} adresine gönderiliyor. Durdurmak için “iptal” yaz.`,
@@ -1833,6 +1840,7 @@ export const tr: Messages = {
       'Yeni e-postaları okumaya devam ediyorum, ilgilenmen gereken her şey burada görünecek.',
     allowanceSpent: (date: string) =>
       `Ajanın bu ayki kullanım hakkı bitti: özetler ve taslaklar ${date} tarihinde geri gelecek. O zamana kadar sözleri ve son tarihleri kaydetmeye devam ediyorum.`,
+    waitingIn: 'Sohbetlerde:',
     byBots: (n: number) => `Botların ${n} tanesini halletti.`,
     decisions: 'Kararlar',
     journal: {

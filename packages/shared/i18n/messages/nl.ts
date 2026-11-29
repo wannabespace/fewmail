@@ -805,13 +805,20 @@ export const nl: Messages = {
     draft: 'Mijn antwoord:',
     failed: (items: string) => `Het lukte niet voor ${items}: het wacht nog.`,
     heard: (text: string) => `Gehoord: ‘${text}’.`,
-    hint: 'Antwoord in woorden, bijvoorbeeld ‘1 versturen, 2 overslaan’.',
+    hint: (a: string, b: string) =>
+      `Antwoord in woorden, bijvoorbeeld ‘${a}, ${b}’.`,
     limit: (count: number, date: string) =>
       `Op het gratis abonnement begrijp ik ${count} antwoorden in woorden per maand, en die zijn op tot ${date}. Met een abonnement antwoord je zoveel je wilt, ook met je stem.`,
     newSender: (name: string, count: number, opened: number) =>
       `Nieuw van ${name}: ${plural('nl', count, { one: (n) => `${n} mail`, other: (n) => `${n} mails` })} in twee weken, ${opened} geopend. Afmelden, altijd archiveren of houden zoals altijd?`,
     oneByOne: (items: string) =>
       `Ik verstuur één mail per goedkeuring. Welke eerst: ${items}?`,
+    say: {
+      send: 'versturen',
+      skip: 'overslaan',
+      unsubscribe: 'afmelden',
+      yes: 'ja',
+    },
     sending: (to: string) => `Versturen naar ${to}`,
     sendingIn: (to: string, seconds: number) =>
       `Versturen naar ${to} over ${seconds} s. Schrijf ‘annuleer’ om het te stoppen.`,
@@ -1858,6 +1865,7 @@ export const nl: Messages = {
       'Ik blijf nieuwe mail lezen. Alles wat je aandacht vraagt, verschijnt hier.',
     allowanceSpent: (date: string) =>
       `Het tegoed van de agent is op voor deze maand: samenvattingen en concepten komen terug op ${date}. Tot dan noteer ik nog steeds beloftes en deadlines.`,
+    waitingIn: 'In de chats:',
     byBots: (n: number) => `Je bots hebben er ${n} afgehandeld.`,
     decisions: 'Beslissingen',
     journal: {

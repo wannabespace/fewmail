@@ -802,13 +802,20 @@ export const id: Messages = {
     draft: 'Balasanku:',
     failed: (items: string) => `Aku gagal untuk ${items}: masih menunggu.`,
     heard: (text: string) => `Kudengar: “${text}”.`,
-    hint: 'Jawab dengan kata-kata, misalnya “1 kirim, 2 lewati”.',
+    hint: (a: string, b: string) =>
+      `Jawab dengan kata-kata, misalnya “${a}, ${b}”.`,
     limit: (count: number, date: string) =>
       `Di paket gratis aku memahami ${count} jawaban dengan kata-kata per bulan, dan sudah habis sampai ${date}. Dengan langganan kamu bisa menjawab sebanyak apa pun, juga dengan suara.`,
     newSender: (name: string, count: number, opened: number) =>
       `Baru dari ${name}: ${plural('id', count, { other: (n) => `${n} email` })} dalam dua minggu, ${opened} dibuka. Berhenti berlangganan, selalu arsipkan, atau biarkan seperti biasa?`,
     oneByOne: (items: string) =>
       `Aku mengirim satu email per persetujuan. Yang mana dulu: ${items}?`,
+    say: {
+      send: 'kirim',
+      skip: 'lewati',
+      unsubscribe: 'berhenti langganan',
+      yes: 'ya',
+    },
     sending: (to: string) => `Mengirim ke ${to}`,
     sendingIn: (to: string, seconds: number) =>
       `Mengirim ke ${to} dalam ${seconds} dtk. Tulis “batal” untuk menghentikannya.`,
@@ -1838,6 +1845,7 @@ export const id: Messages = {
       'Aku terus membaca email baru, dan yang perlu perhatianmu akan muncul di sini.',
     allowanceSpent: (date: string) =>
       `Jatah agen untuk bulan ini sudah habis: ringkasan dan draf tersedia lagi pada ${date}. Sampai saat itu aku tetap mencatat janji dan tenggat.`,
+    waitingIn: 'Di obrolan:',
     byBots: (n: number) => `Bot-botmu sudah mengurus ${n}.`,
     decisions: 'Keputusan',
     journal: {

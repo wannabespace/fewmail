@@ -1247,13 +1247,20 @@ export const de: Messages = {
     failed: (items: string) =>
       `Bei ${items} hat es nicht geklappt: es wartet noch.`,
     heard: (text: string) => `Gehört: „${text}“.`,
-    hint: 'Antworte in Worten, zum Beispiel „1 senden, 2 überspringen“.',
+    hint: (a: string, b: string) =>
+      `Antworte in Worten, zum Beispiel „${a}, ${b}“.`,
     limit: (count: number, date: string) =>
       `Im kostenlosen Plan verstehe ich ${count} Antworten in Worten im Monat, und bis ${date} sind sie aufgebraucht. Mit einem Abo antwortest du so viel du willst, auch per Sprache.`,
     newSender: (name: string, count: number, opened: number) =>
       `Neu von ${name}: ${plural('de', count, { one: (n) => `${n} Mail`, other: (n) => `${n} Mails` })} in zwei Wochen, ${opened} geöffnet. Abmelden, immer archivieren oder wie bisher behalten?`,
     oneByOne: (items: string) =>
       `Ich sende eine Mail pro Freigabe. Welche zuerst: ${items}?`,
+    say: {
+      send: 'senden',
+      skip: 'überspringen',
+      unsubscribe: 'abmelden',
+      yes: 'ja',
+    },
     sending: (to: string) => `Wird an ${to} gesendet`,
     sendingIn: (to: string, seconds: number) =>
       `Wird in ${seconds} s an ${to} gesendet. Schreib „abbrechen“, um es zu stoppen.`,
@@ -1720,6 +1727,7 @@ export const de: Messages = {
       'Ich lese weiterhin neue E-Mails. Alles, was deine Aufmerksamkeit braucht, erscheint hier.',
     allowanceSpent: (date: string) =>
       `Das Kontingent des Agenten ist für diesen Monat aufgebraucht: Zusammenfassungen und Entwürfe gibt es ab ${date} wieder. Bis dahin schreibe ich Versprechen und Fristen weiter auf.`,
+    waitingIn: 'In den Chats:',
     byBots: (n: number) => `Deine Bots haben ${n} erledigt.`,
     decisions: 'Entscheidungen',
     journal: {

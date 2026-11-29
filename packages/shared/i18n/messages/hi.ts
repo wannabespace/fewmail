@@ -635,13 +635,19 @@ export const hi: Messages = {
     failed: (items: string) =>
       `${items} के लिए नहीं हो पाया: यह अभी भी इंतज़ार में है।`,
     heard: (text: string) => `सुना: “${text}”।`,
-    hint: 'शब्दों में जवाब दो, जैसे “1 भेजो, 2 छोड़ो”।',
+    hint: (a: string, b: string) => `शब्दों में जवाब दो, जैसे “${a}, ${b}”।`,
     limit: (count: number, date: string) =>
       `मुफ़्त प्लान में मैं महीने में शब्दों वाले ${count} जवाब समझता हूँ, और ${date} तक वे खत्म हो गए। सदस्यता के साथ जितना चाहो जवाब दो, आवाज़ से भी।`,
     newSender: (name: string, count: number, opened: number) =>
       `${name} से नया: दो हफ़्तों में ${plural('hi', count, { other: (n) => `${n} ईमेल` })}, ${opened} खोले गए। सदस्यता छोड़ें, हमेशा आर्काइव करें या पहले जैसा रखें?`,
     oneByOne: (items: string) =>
       `मैं हर अनुमति पर एक ही ईमेल भेजता हूँ। पहले कौन सा: ${items}?`,
+    say: {
+      send: 'भेजो',
+      skip: 'छोड़ो',
+      unsubscribe: 'अनसब्सक्राइब करो',
+      yes: 'हाँ',
+    },
     sending: (to: string) => `${to} को भेजा जा रहा है`,
     sendingIn: (to: string, seconds: number) =>
       `${seconds} सेकंड में ${to} को भेज रहा हूँ। रोकने के लिए “रद्द करो” लिखो।`,
@@ -1661,6 +1667,7 @@ export const hi: Messages = {
     allDoneLead: 'मैं नए मेल पढ़ता रहूँगा, और जिस पर आपका ध्यान चाहिए, वह यहाँ दिखेगा।',
     allowanceSpent: (date: string) =>
       `इस महीने एजेंट का कोटा खत्म हो गया: सारांश और ड्राफ़्ट ${date} को फिर मिलेंगे। तब तक मैं वादे और आख़िरी तारीख़ें लिखता रहूँगा।`,
+    waitingIn: 'चैट में:',
     byBots: (n: number) => `आपके बॉट ने ${n} संभाल लिए।`,
     decisions: 'फ़ैसले',
     journal: {

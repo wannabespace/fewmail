@@ -1240,13 +1240,20 @@ export const uk: Messages = {
     draft: 'Моя відповідь:',
     failed: (items: string) => `Не вдалося для ${items}: справа ще чекає.`,
     heard: (text: string) => `Почув: «${text}».`,
-    hint: 'Відповідай словами, наприклад «1 надішли, 2 пропусти».',
+    hint: (a: string, b: string) =>
+      `Відповідай словами, наприклад «${a}, ${b}».`,
     limit: (count: number, date: string) =>
       `На безкоштовному плані я розумію ${count} відповідей словами на місяць, і до ${date} вони скінчились. З підпискою відповідай скільки завгодно, і голосом теж.`,
     newSender: (name: string, count: number, opened: number) =>
       `Нове від ${name}: ${plural('uk', count, { one: (n) => `${n} лист`, few: (n) => `${n} листи`, many: (n) => `${n} листів`, other: (n) => `${n} листа` })} за два тижні, відкрито ${opened}. Відписатися, завжди архівувати чи залишити як є?`,
     oneByOne: (items: string) =>
       `Надсилаю по одному листу на дозвіл. Котрий спершу: ${items}?`,
+    say: {
+      send: 'надішли',
+      skip: 'пропусти',
+      unsubscribe: 'відпишись',
+      yes: 'так',
+    },
     sending: (to: string) => `Надсилаю на ${to}`,
     sendingIn: (to: string, seconds: number) =>
       `Надсилаю на ${to} через ${seconds} с. Напиши «скасуй», щоб зупинити.`,
@@ -1725,6 +1732,7 @@ export const uk: Messages = {
       'Я далі читаю нові листи, і все, що потребує тебе, з’явиться тут.',
     allowanceSpent: (date: string) =>
       `Обсяг агента на цей місяць вичерпано: підсумки й чернетки повернуться ${date}. До того я й далі записую обіцянки та терміни.`,
+    waitingIn: 'У чатах:',
     byBots: (n: number) => `Твої боти розібрали ще ${n}.`,
     decisions: 'Рішення',
     journal: {

@@ -629,13 +629,19 @@ export const ja: Messages = {
     draft: '返信案:',
     failed: (items: string) => `${items}はできませんでした。まだ待っています。`,
     heard: (text: string) => `聞き取り:「${text}」。`,
-    hint: '言葉で答えてください。例:「1 送って、2 スキップ」。',
+    hint: (a: string, b: string) => `言葉で答えてください。例:「${a}、${b}」。`,
     limit: (count: number, date: string) =>
       `無料プランでは言葉での返答を月${count}回まで理解します。${date}まで使い切りました。サブスクリプションなら音声でも好きなだけ答えられます。`,
     newSender: (name: string, count: number, opened: number) =>
       `${name}から新着: 2週間で${plural('ja', count, { other: (n) => `${n}通` })}、開封${opened}通。配信停止、常にアーカイブ、いつも通りのどれにしますか?`,
     oneByOne: (items: string) =>
       `承認1回につき1通ずつ送ります。どれから: ${items}?`,
+    say: {
+      send: '送って',
+      skip: 'スキップ',
+      unsubscribe: '配信停止して',
+      yes: 'はい',
+    },
     sending: (to: string) => `${to}に送信中`,
     sendingIn: (to: string, seconds: number) =>
       `${seconds}秒後に${to}へ送信します。止めるには「キャンセル」と書いてください。`,
@@ -1636,6 +1642,7 @@ export const ja: Messages = {
       '新しいメールは引き続き読んでいます。対応が必要なものはここに表示されます。',
     allowanceSpent: (date: string) =>
       `今月のエージェント利用枠を使い切りました。要約と下書きは ${date} に戻ります。それまでも約束と期限は記録し続けます。`,
+    waitingIn: 'チャット別:',
     byBots: (n: number) => `${n}件はボットが処理しました。`,
     decisions: '決めること',
     journal: {

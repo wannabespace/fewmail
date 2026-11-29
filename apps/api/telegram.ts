@@ -204,12 +204,13 @@ const createBot = (token: string) => {
   }
 
   // A keyboard on a message sent before buttons went: nothing is decided by a press, the user answers in words.
-  bot.on('callback_query:data', (ctx) =>
-    ctx.answerCallbackQuery({
+  bot.on('callback_query:data', (ctx) => {
+    const { decide } = messagesForChat(ctx)
+    return ctx.answerCallbackQuery({
       show_alert: true,
-      text: messagesForChat(ctx).decide.hint,
+      text: decide.hint(`1 ${decide.say.send}`, `2 ${decide.say.skip}`),
     })
-  )
+  })
 
   bot.on('message:voice', async (ctx) => {
     const userId = await requireUser(ctx)
