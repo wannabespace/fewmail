@@ -1337,6 +1337,8 @@ export const it: Messages = {
       asks: 'Prima di toccare un’email, te lo chiedo qui. Lasciami agire da solo e me ne occuperò senza di te.',
       board:
         'Ciao! Tengo traccia delle promesse e delle scadenze della tua posta: cosa ti devono, cosa hai promesso e cosa scade presto, e te lo ricordo quando arriva il giorno. Chiedimi chi ti deve cosa.',
+      changeInProfile:
+        'Per cambiare quello che faccio, clicca il mio nome in alto e apri «Cosa faccio».',
       change:
         'Scrivimi per cambiare quello che faccio o per chiedermi di ricordarti qualcosa.',
       fewmail:
@@ -1452,6 +1454,8 @@ export const it: Messages = {
     },
     instruction: 'Quali email e cosa farne',
     purpose: {
+      again:
+        'Questo non dice ancora quali email sono mie. Dimmi di quale posta mi occupo e, se vuoi, cosa ne faccio, es. «Fatture di Hetzner, segnale come lette». Fino ad allora non prendo nessuna email.',
       ask: 'Dimmi a cosa servo',
       intro: (name: string) =>
         `Ciao, sono ${name}. Dimmi a cosa servo: quali email sono mie e cosa farne. Finché non me lo dici, non prendo nessuna email.`,

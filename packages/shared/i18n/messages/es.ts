@@ -1341,6 +1341,8 @@ export const es: Messages = {
       asks: 'Antes de tocar un correo, te pregunto aquí. Déjame actuar por mi cuenta y me encargaré sin ti.',
       board:
         '¡Hola! Llevo las promesas y fechas límite de tu correo: lo que te deben, lo que prometiste y lo que vence pronto, y te lo recuerdo cuando llega la fecha. Pregúntame quién te debe qué.',
+      changeInProfile:
+        'Para cambiar lo que hago, pulsa mi nombre arriba y abre «Lo que hago».',
       change: 'Escríbeme para cambiar lo que hago o para que te recuerde algo.',
       fewmail:
         'Hola, soy Fewmail Bot. Leo todo el correo que no toma ninguno de tus bots y te muestro solo lo que te necesita. Nada cambia en Gmail sin tu aprobación. Pregúntame lo que quieras sobre tu correo, pídeme que te recuerde algo o que cree un bot que se encargue de parte de él sin ti.',
@@ -1456,6 +1458,8 @@ export const es: Messages = {
     },
     instruction: 'Qué correos y qué hacer con ellos',
     purpose: {
+      again:
+        'Eso aún no dice qué correos son míos. Dime de qué correo me ocupo y, si quieres, qué hago con él, p. ej. «Facturas de Hetzner, márcalas como leídas». Hasta entonces no tomo ningún correo.',
       ask: 'Dime para qué soy',
       intro: (name: string) =>
         `Hola, soy ${name}. Dime para qué soy: qué correos son míos y qué hacer con ellos. Hasta entonces no tomo ningún correo.`,

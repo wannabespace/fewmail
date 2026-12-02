@@ -363,7 +363,9 @@ const answerPurpose = async (
     return null
   }
   const effect = await takePurpose(userId, bot, text, canDraft)
-  const answer = t.bots.purpose.taken(t.bots.effect[effect], canDraft)
+  const answer = effect
+    ? t.bots.purpose.taken(t.bots.effect[effect], canDraft)
+    : t.bots.purpose.again
   await addBotPost(userId, { bot: bot.id, kind: 'answer', text: answer })
   return answer
 }

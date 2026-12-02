@@ -867,6 +867,8 @@ export const tr: Messages = {
       asks: 'Bir e-postaya dokunmadan önce sana burada soruyorum. Kendi başıma yapmama izin ver, sensiz hallederim.',
       board:
         'Merhaba! Postandaki sözleri ve son tarihleri takip ediyorum: sana borçlu olunanı, senin söz verdiklerini ve yaklaşanları; zamanı gelince de hatırlatırım. Kimin sana ne borçlu olduğunu sor.',
+      changeInProfile:
+        'Yaptığımı değiştirmek için üstte adıma tıkla ve “Ne yapıyorum” bölümünü aç.',
       change:
         'Yaptığımı değiştirmek ya da sana bir şeyi hatırlatmamı istemek için bana yazman yeterli.',
       fewmail:
@@ -969,6 +971,8 @@ export const tr: Messages = {
     },
     instruction: 'Hangi e-postalar ve onlarla ne yapacağı',
     purpose: {
+      again:
+        'Bu henüz hangi e-postaların bana ait olduğunu söylemiyor. Hangi postaya bakacağımı, istersen onlarla ne yapacağımı da yaz, örn. “Hetzner faturaları, okundu say”. O zamana kadar hiçbir e-posta almıyorum.',
       ask: 'Bana ne için olduğumu söyle',
       intro: (name: string) =>
         `Merhaba, ben ${name}. Bana ne için olduğumu söyle: hangi e-postalar benim ve onlarla ne yapayım. Söyleyene kadar hiçbir e-posta almıyorum.`,

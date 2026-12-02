@@ -1328,6 +1328,8 @@ export const de: Messages = {
       asks: 'Bevor ich eine E-Mail anfasse, frage ich dich hier. Lass mich selbst handeln, dann erledige ich das ohne dich.',
       board:
         'Hallo! Ich behalte die Versprechen und Fristen aus deiner Mail im Blick: was man dir schuldet, was du versprochen hast und was bald fällig ist, und erinnere dich, wenn etwas fällig wird. Frag mich, wer dir was schuldet.',
+      changeInProfile:
+        'Um zu ändern, was ich tue, klick oben auf meinen Namen und öffne „Was ich tue“.',
       change:
         'Schreib mir, wenn ich etwas anders machen oder dich an etwas erinnern soll.',
       fewmail:
@@ -1437,6 +1439,8 @@ export const de: Messages = {
     },
     instruction: 'Welche Mails und was er damit macht',
     purpose: {
+      again:
+        'Daraus weiß ich noch nicht, welche Mails meine sind. Schreib mir, um welche Mails ich mich kümmern soll und, wenn du magst, was ich damit tue, z. B. „Rechnungen von Hetzner, als gelesen markieren“. Bis dahin nehme ich keine Mail.',
       ask: 'Sag mir, wofür ich da bin',
       intro: (name: string) =>
         `Hallo, ich bin ${name}. Sag mir, wofür ich da bin: welche E-Mails meine sind und was ich mit ihnen tun soll. Bis dahin nehme ich keine Mail.`,

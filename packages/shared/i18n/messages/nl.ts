@@ -885,6 +885,8 @@ export const nl: Messages = {
       asks: 'Voordat ik een e-mail aanraak, vraag ik het je hier. Laat me zelf handelen, dan regel ik het zonder jou.',
       board:
         'Hoi! Ik houd de beloftes en deadlines uit je mail bij: wat je nog krijgt, wat je hebt beloofd en wat binnenkort moet, en herinner je eraan als het zover is. Vraag me wie je wat schuldig is.',
+      changeInProfile:
+        'Klik bovenaan op mijn naam en open ‘Wat ik doe’ om te veranderen wat ik doe.',
       change:
         'Schrijf me om te veranderen wat ik doe of om je ergens aan te herinneren.',
       fewmail:
@@ -993,6 +995,8 @@ export const nl: Messages = {
     },
     instruction: 'Welke e-mails en wat hij ermee doet',
     purpose: {
+      again:
+        'Daaruit weet ik nog niet welke mails van mij zijn. Vertel welke mail ik bijhoud en, als je wilt, wat ik ermee doe, bijv. ‘Facturen van Hetzner, markeer ze als gelezen’. Tot dan neem ik geen mail.',
       ask: 'Vertel me waar ik voor ben',
       intro: (name: string) =>
         `Hoi, ik ben ${name}. Vertel me waar ik voor ben: welke e-mails van mij zijn en wat ik ermee moet doen. Tot dan neem ik geen mail.`,

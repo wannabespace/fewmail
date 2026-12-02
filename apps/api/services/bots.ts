@@ -88,29 +88,40 @@ const EFFECT_ODDS = 0.6
 const SURE_EFFECTS: ReadonlySet<BotEffect> = new Set(['trash', 'unsubscribe'])
 const SURE_ODDS = 0.8
 
-/** What the user's words ask a bot to do with its mail; null when they do not say or Jev is unsure. A simple bot only moves mail. */
-export const readBotEffect = async (text: string, simple: boolean) => {
-  const effects = simple ? GMAIL_EFFECTS : BOT_EFFECTS
-  const { answers } = await jev.systemOne({
-    questions: {
-      effect: choice(
-        'What the user asks their email bot to do with its emails',
-        Object.fromEntries(
-          ([UNSAID, ...effects] as const).map((each) => [
-            each,
-            EFFECT_CRITERIA[each],
-          ])
-        ) as Record<MailBotEffect | typeof UNSAID, string>
-      ),
-    },
-    state: text,
-  })
-  const { choice: picked, probabilities } = answers.effect
+const effectQuestion = (effects: readonly MailBotEffect[]) =>
+  choice(
+    'What the user asks their email bot to do with its emails',
+    Object.fromEntries(
+      ([UNSAID, ...effects] as const).map((each) => [
+        each,
+        EFFECT_CRITERIA[each],
+      ])
+    ) as Record<MailBotEffect | typeof UNSAID, string>
+  )
+
+interface Picked<Choice extends string> {
+  choice: Choice
+  probabilities: Partial<Record<Choice, number>>
+}
+
+const effectOf = ({
+  choice: picked,
+  probabilities,
+}: Picked<MailBotEffect | typeof UNSAID>) => {
   if (picked === UNSAID) {
     return null
   }
   const odds = SURE_EFFECTS.has(picked) ? SURE_ODDS : EFFECT_ODDS
   return (probabilities[picked] ?? 0) >= odds ? picked : null
+}
+
+/** What the user's words ask a bot to do with its mail; null when they do not say or Jev is unsure. A simple bot only moves mail. */
+export const readBotEffect = async (text: string, simple: boolean) => {
+  const { answers } = await jev.systemOne({
+    questions: { effect: effectQuestion(simple ? GMAIL_EFFECTS : BOT_EFFECTS) },
+    state: text,
+  })
+  return effectOf(answers.effect)
 }
 
 export const sameText = (a: string, b: string) =>
@@ -198,7 +209,31 @@ export const createBot = async (
 
 const PURPOSE_CHARS = 2000
 
-/** A new bot's first message is what it is for: its words become its instruction and what they say to do its effect, with no model (Jev reads it). */
+/** A greeting or a question names no mail: taken as the job, it would make the bot collect mail matching "hi". */
+export const purposeFrom = (
+  read: {
+    effect: Picked<MailBotEffect | typeof UNSAID>
+    mail: Picked<'job' | 'none'>
+  },
+  canDraft: boolean
+): MailBotEffect | null => {
+  if (
+    read.mail.choice !== 'job' ||
+    (read.mail.probabilities.job ?? 0) < EFFECT_ODDS
+  ) {
+    return null
+  }
+  const effect = effectOf(read.effect)
+  return effect &&
+    (canDraft || (effect !== 'draft_reply' && effect !== 'always_show'))
+    ? effect
+    : 'collect'
+}
+
+/**
+ * A new bot's first message that names its mail is what it is for: its words become its instruction and what they say
+ * to do its effect, with no model (Jev reads it). Null, and nothing saved, when the message names no mail.
+ */
 export const takePurpose = async (
   userId: string,
   bot: Pick<typeof bots.$inferSelect, 'id'>,
@@ -206,12 +241,23 @@ export const takePurpose = async (
   canDraft: boolean
 ) => {
   const instruction = text.slice(0, PURPOSE_CHARS)
-  const read = await readBotEffect(instruction, false)
-  const effect =
-    read && (canDraft || (read !== 'draft_reply' && read !== 'always_show'))
-      ? read
-      : 'collect'
-  await updateBot(userId, bot.id, { effect, instruction })
+  const { answers } = await jev.systemOne({
+    questions: {
+      effect: effectQuestion(BOT_EFFECTS),
+      mail: choice(
+        'Whether this first message to a new email bot says which emails are its job',
+        {
+          job: 'It names the emails the bot looks after: by sender, topic or kind, with or without what to do with them',
+          none: 'It names no emails: a greeting, a question to the bot, thanks or small talk',
+        }
+      ),
+    },
+    state: instruction,
+  })
+  const effect = purposeFrom(answers, canDraft)
+  if (effect) {
+    await updateBot(userId, bot.id, { effect, instruction })
+  }
   return effect
 }
 

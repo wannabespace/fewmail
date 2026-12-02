@@ -875,6 +875,8 @@ export const id: Messages = {
       asks: 'Sebelum menyentuh email, aku bertanya dulu di sini. Biarkan aku bertindak sendiri, dan aku akan mengurusnya tanpa kamu.',
       board:
         'Hai! Aku mencatat janji dan tenggat dari emailmu: apa yang jadi hakmu, apa yang kamu janjikan, dan apa yang segera jatuh tempo, lalu mengingatkanmu saat waktunya tiba. Tanya aku siapa berutang apa padamu.',
+      changeInProfile:
+        'Untuk mengubah yang kulakukan, klik namaku di atas dan buka “Yang kulakukan”.',
       change:
         'Tulis padaku untuk mengubah yang kulakukan atau untuk mengingatkanmu soal sesuatu.',
       fewmail:
@@ -977,6 +979,8 @@ export const id: Messages = {
     },
     instruction: 'Email mana dan apa yang dilakukan dengannya',
     purpose: {
+      again:
+        'Itu belum bilang email mana yang jadi milikku. Bilang email mana yang kuurus, dan kalau mau apa yang kulakukan dengannya, mis. “Tagihan dari Hetzner, tandai sudah dibaca”. Sampai saat itu aku tidak mengambil email apa pun.',
       ask: 'Beri tahu aku untuk apa aku ada',
       intro: (name: string) =>
         `Hai, aku ${name}. Beri tahu aku untuk apa aku ada: email mana yang jadi bagianku dan apa yang harus kulakukan. Sampai kamu bilang, aku tidak mengambil email apa pun.`,

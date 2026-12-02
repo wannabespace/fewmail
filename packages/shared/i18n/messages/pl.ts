@@ -916,6 +916,8 @@ export const pl: Messages = {
       asks: 'Zanim ruszę maila, zapytam cię tutaj. Pozwól mi działać samemu, a zajmę się tym bez ciebie.',
       board:
         'Cześć! Pilnuję obietnic i terminów z twojej poczty: co ci są winni, co obiecałeś i co niedługo mija, i przypominam, gdy nadchodzi termin. Zapytaj mnie, kto ci co jest winien.',
+      changeInProfile:
+        'Żeby zmienić to, co robię, kliknij moje imię na górze i otwórz „Co robię”.',
       change:
         'Napisz do mnie, żeby zmienić to, co robię, albo żebym ci o czymś przypomniał.',
       fewmail:
@@ -1035,6 +1037,8 @@ export const pl: Messages = {
     },
     instruction: 'Które maile i co z nimi robić',
     purpose: {
+      again:
+        'To jeszcze nie mówi, które maile są moje. Napisz, którą pocztą mam się zajmować i, jeśli chcesz, co z nią robić, np. „Faktury od Hetzner, oznaczaj jako przeczytane”. Do tego czasu nie biorę żadnego maila.',
       ask: 'Powiedz mi, do czego jestem',
       intro: (name: string) =>
         `Cześć, jestem ${name}. Powiedz mi, do czego jestem: które maile są moje i co z nimi robić. Dopóki nie powiesz, nie biorę żadnego maila.`,
