@@ -819,6 +819,10 @@ export const tr: Messages = {
       effect === 'archive'
         ? `${name}: bu ay ${plural('tr', count, { other: (n) => `${n} e-posta` })}, hiçbiri sana gerekmedi. Bunları kendisi arşivleyen bir bot yapayım mı?`
         : `${name}: bu ay ${plural('tr', count, { other: (n) => `${n} e-posta` })}, hiçbiri sana gerekmedi. Bunları kendisi okundu yapan bir bot yapayım mı?`,
+    preset: (name: string, job: string) =>
+      `Hazır bir bot yapayım mı: ${name}? Görevi: “${job}”.`,
+    presetBoard: (name: string) =>
+      `Hazır bir bot yapayım mı: ${name}? Postandaki sözleri ve son tarihleri tutar, vakti gelince sana hatırlatır.`,
     tidy: (count: number) =>
       plural('tr', count, {
         other: (n) =>
@@ -863,6 +867,8 @@ export const tr: Messages = {
       asks: 'Bir e-postaya dokunmadan önce sana burada soruyorum. Kendi başıma yapmama izin ver, sensiz hallederim.',
       board:
         'Merhaba! Postandaki sözleri ve son tarihleri takip ediyorum: sana borçlu olunanı, senin söz verdiklerini ve yaklaşanları; zamanı gelince de hatırlatırım. Kimin sana ne borçlu olduğunu sor.',
+      changeInProfile:
+        'Yaptığımı değiştirmek için üstte adıma tıkla ve “Ne yapıyorum” bölümünü aç.',
       change:
         'Yaptığımı değiştirmek ya da sana bir şeyi hatırlatmamı istemek için bana yazman yeterli.',
       fewmail:
@@ -964,6 +970,17 @@ export const tr: Messages = {
       on: 'Açıkken sormadan iş görür; yaptığı her şey sohbetinde görünür.',
     },
     instruction: 'Hangi e-postalar ve onlarla ne yapacağı',
+    purpose: {
+      again:
+        'Bu henüz hangi e-postaların bana ait olduğunu söylemiyor. Hangi postaya bakacağımı, istersen onlarla ne yapacağımı da yaz, örn. “Hetzner faturaları, okundu say”. O zamana kadar hiçbir e-posta almıyorum.',
+      ask: 'Bana ne için olduğumu söyle',
+      intro: (name: string) =>
+        `Merhaba, ben ${name}. Bana ne için olduğumu söyle: hangi e-postalar benim ve onlarla ne yapayım. Söyleyene kadar hiçbir e-posta almıyorum.`,
+      placeholder: 'örn. Hetzner faturaları, okundu say',
+      status: 'Ne için olduğunu duymayı bekliyor',
+      taken: (effect: string, inWords: boolean) =>
+        `Anladım, bu e-postalar artık benim. Onlarla ne yapıyorum: “${effect}”. ${inWords ? 'Değiştirmek için bana yaz.' : 'Değiştirmek için üstte adıma tıkla ve “Ne yapıyorum” bölümünü aç.'}`,
+    },
     instructionPlaceholder:
       'örn. Hetzner faturalarını okundu say veya LinkedIn bildirimlerini arşivle',
     mute: 'Sessize al',
@@ -982,7 +999,6 @@ export const tr: Messages = {
       plural('tr', n, {
         other: (count) => `${count} sözü not ettim.`,
       }),
-    presets: 'Şablonlar',
     react: 'Tepki ver',
     reaction: 'Tepki',
     reply: 'Yanıtla',

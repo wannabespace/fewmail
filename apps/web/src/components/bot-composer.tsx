@@ -1,4 +1,4 @@
-import { BOT_MESSAGE_CHARS } from '@fewmail/shared/agent'
+import { BOT_MESSAGE_CHARS, needsPurpose } from '@fewmail/shared/agent'
 import {
   InputGroup,
   InputGroupAddon,
@@ -217,7 +217,11 @@ export const BotComposer = ({
         <InputGroupTextarea
           ref={ref}
           aria-label={t.bots.composer(bot.name)}
-          placeholder={t.bots.composer(bot.name)}
+          placeholder={
+            bot.own && needsPurpose(bot.own)
+              ? t.bots.purpose.placeholder
+              : t.bots.composer(bot.name)
+          }
           maxLength={BOT_MESSAGE_CHARS}
           rows={1}
           value={text}

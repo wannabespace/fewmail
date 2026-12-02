@@ -3,9 +3,11 @@ import {
   BOARD_EFFECT,
   BOT_REACTIONS,
   BOT_REPLY_QUOTE_CHARS,
+  needsPurpose,
 } from '@fewmail/shared/agent'
 import type { BotReaction, ConsentToolName } from '@fewmail/shared/agent'
 import { messages as dictionaries } from '@fewmail/shared/i18n'
+import type { Messages } from '@fewmail/shared/i18n'
 import { englishName } from '@fewmail/shared/i18n/locales'
 import { generateText, hasToolCall, stepCountIs, streamText, tool } from 'ai'
 import { z } from 'zod'
@@ -20,7 +22,7 @@ import {
   reactToPost,
 } from './bot-chat'
 import type { BotEntry } from './bot-chat'
-import { listBots } from './bots'
+import { listBots, takePurpose } from './bots'
 import { proposeConsent } from './consent-run'
 import { decide } from './decide'
 import { NotFoundError } from './mail-errors'
@@ -350,6 +352,24 @@ const withSettled = <T extends { content: unknown }>(
       : message
   )
 
+/** A bot made with only a name hears what it is for in its first message: no agent turn, so it works on every plan. Null for any other bot. */
+const answerPurpose = async (
+  userId: string,
+  bot: Bot | undefined,
+  text: string,
+  { canDraft, t }: { canDraft: boolean; t: Messages }
+) => {
+  if (!bot || !needsPurpose(bot)) {
+    return null
+  }
+  const effect = await takePurpose(userId, bot, text, canDraft)
+  const answer = effect
+    ? t.bots.purpose.taken(t.bots.effect[effect], canDraft)
+    : t.bots.purpose.again
+  await addBotPost(userId, { bot: bot.id, kind: 'answer', text: answer })
+  return answer
+}
+
 /**
  * A message to one of Home's bots: kept in its chat with the answer, which streams as it is written. Without the agent
  * or past the allowance the bot says why instead of answering, and nothing is spent.
@@ -386,6 +406,15 @@ export const askBot = async function* askBot(
     text,
     voice,
   })
+  const t = dictionaries[settings?.language ?? 'en']
+  const purpose = await answerPurpose(userId, ownBot, text, {
+    canDraft: hasAgent(plan),
+    t,
+  })
+  if (purpose) {
+    yield { text: purpose, type: 'text' } satisfies BotStep
+    return
+  }
   const decided = await settleFirst(userId, bot, text, { seen, voice })
   if (decided) {
     yield { decided: decided.text, type: 'decided' } satisfies BotStep
@@ -400,7 +429,6 @@ export const askBot = async function* askBot(
     })
     return
   }
-  const t = dictionaries[settings?.language ?? 'en']
   const asked: string[] = []
   const result = streamText({
     instructions: instructionsFor(

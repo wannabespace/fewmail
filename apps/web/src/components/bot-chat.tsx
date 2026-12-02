@@ -1,5 +1,5 @@
 import type { RouterOutputs } from '@fewmail/api/router'
-import { cardPayload } from '@fewmail/shared/agent'
+import { cardPayload, needsPurpose } from '@fewmail/shared/agent'
 import type { BotReaction, DigestCounts } from '@fewmail/shared/agent'
 import type { Messages } from '@fewmail/shared/i18n'
 import { formatResetDay } from '@fewmail/shared/i18n/locales'
@@ -830,6 +830,7 @@ export const useAskedNow = (bot: string) => {
 /** How a bot's chat begins: it says what it looks after and how, in words computed here, so even an empty chat says what the bot is for. */
 const BotIntro = ({ bot }: { bot: HomeBot }) => {
   const t = useT()
+  const hasAgent = useHasAgent()
   if (!bot.own) {
     return (
       <BotMessage>
@@ -844,6 +845,15 @@ const BotIntro = ({ bot }: { bot: HomeBot }) => {
       </BotMessage>
     )
   }
+  if (needsPurpose(bot.own)) {
+    return (
+      <BotMessage>
+        <MessageBubble>
+          <p data-mask>{t.bots.purpose.intro(bot.name)}</p>
+        </MessageBubble>
+      </BotMessage>
+    )
+  }
   return (
     <BotMessage>
       <MessageBubble>
@@ -851,7 +861,7 @@ const BotIntro = ({ bot }: { bot: HomeBot }) => {
         <BotJob bot={bot} />
         <p>
           {bot.own.enabled ? t.bots.intro.acts : t.bots.intro.asks}{' '}
-          {t.bots.intro.change}
+          {hasAgent ? t.bots.intro.change : t.bots.intro.changeInProfile}
         </p>
       </MessageBubble>
     </BotMessage>

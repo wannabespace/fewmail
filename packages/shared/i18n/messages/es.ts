@@ -1284,6 +1284,10 @@ export const es: Messages = {
       effect === 'archive'
         ? `${name}: ${plural('es', count, { one: (n) => `${n} correo`, other: (n) => `${n} correos` })} este mes y ninguno te necesitó. ¿Hago un bot que los archive solo?`
         : `${name}: ${plural('es', count, { one: (n) => `${n} correo`, other: (n) => `${n} correos` })} este mes y ninguno te necesitó. ¿Hago un bot que los marque como leídos solo?`,
+    preset: (name: string, job: string) =>
+      `¿Hago un bot ya listo, ${name}? Su tarea: «${job}».`,
+    presetBoard: (name: string) =>
+      `¿Hago un bot ya listo, ${name}? Guarda las promesas y las fechas límite de tu correo y te avisa cuando vence una.`,
     tidy: (count: number) =>
       plural('es', count, {
         one: (n) =>
@@ -1337,6 +1341,8 @@ export const es: Messages = {
       asks: 'Antes de tocar un correo, te pregunto aquí. Déjame actuar por mi cuenta y me encargaré sin ti.',
       board:
         '¡Hola! Llevo las promesas y fechas límite de tu correo: lo que te deben, lo que prometiste y lo que vence pronto, y te lo recuerdo cuando llega la fecha. Pregúntame quién te debe qué.',
+      changeInProfile:
+        'Para cambiar lo que hago, pulsa mi nombre arriba y abre «Lo que hago».',
       change: 'Escríbeme para cambiar lo que hago o para que te recuerde algo.',
       fewmail:
         'Hola, soy Fewmail Bot. Leo todo el correo que no toma ninguno de tus bots y te muestro solo lo que te necesita. Nada cambia en Gmail sin tu aprobación. Pregúntame lo que quieras sobre tu correo, pídeme que te recuerde algo o que cree un bot que se encargue de parte de él sin ti.',
@@ -1451,6 +1457,17 @@ export const es: Messages = {
       on: 'Encendido, actúa sin preguntar; todo lo que hace aparece en su chat.',
     },
     instruction: 'Qué correos y qué hacer con ellos',
+    purpose: {
+      again:
+        'Eso aún no dice qué correos son míos. Dime de qué correo me ocupo y, si quieres, qué hago con él, p. ej. «Facturas de Hetzner, márcalas como leídas». Hasta entonces no tomo ningún correo.',
+      ask: 'Dime para qué soy',
+      intro: (name: string) =>
+        `Hola, soy ${name}. Dime para qué soy: qué correos son míos y qué hacer con ellos. Hasta entonces no tomo ningún correo.`,
+      placeholder: 'p. ej. Facturas de Hetzner, márcalas como leídas',
+      status: 'Espera saber para qué es',
+      taken: (effect: string, inWords: boolean) =>
+        `Entendido, ese correo es mío a partir de ahora. Qué hago con él: «${effect}». ${inWords ? 'Escríbeme para cambiarlo.' : 'Para cambiarlo, pulsa mi nombre arriba y abre «Lo que hago».'}`,
+    },
     instructionPlaceholder:
       'p. ej. Marcar como leídas las facturas de Hetzner o archivar las notificaciones de LinkedIn',
     mute: 'Silenciar',
@@ -1471,7 +1488,6 @@ export const es: Messages = {
         many: (count) => `Anoté ${count} promesas.`,
         other: (count) => `Anoté ${count} promesas.`,
       }),
-    presets: 'Plantillas',
     react: 'Reaccionar',
     reaction: 'Reacción',
     reply: 'Responder',

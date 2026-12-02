@@ -827,6 +827,10 @@ export const id: Messages = {
       effect === 'archive'
         ? `${name}: ${plural('id', count, { other: (n) => `${n} email` })} bulan ini dan tak satu pun butuh kamu. Buat bot yang mengarsipkannya sendiri?`
         : `${name}: ${plural('id', count, { other: (n) => `${n} email` })} bulan ini dan tak satu pun butuh kamu. Buat bot yang menandainya sudah dibaca sendiri?`,
+    preset: (name: string, job: string) =>
+      `Buat bot siap pakai, ${name}? Tugasnya: “${job}”.`,
+    presetBoard: (name: string) =>
+      `Buat bot siap pakai, ${name}? Ia mencatat janji dan tenggat dari email kamu dan mengingatkan saat ada yang jatuh tempo.`,
     tidy: (count: number) =>
       plural('id', count, {
         other: (n) =>
@@ -871,6 +875,8 @@ export const id: Messages = {
       asks: 'Sebelum menyentuh email, aku bertanya dulu di sini. Biarkan aku bertindak sendiri, dan aku akan mengurusnya tanpa kamu.',
       board:
         'Hai! Aku mencatat janji dan tenggat dari emailmu: apa yang jadi hakmu, apa yang kamu janjikan, dan apa yang segera jatuh tempo, lalu mengingatkanmu saat waktunya tiba. Tanya aku siapa berutang apa padamu.',
+      changeInProfile:
+        'Untuk mengubah yang kulakukan, klik namaku di atas dan buka “Yang kulakukan”.',
       change:
         'Tulis padaku untuk mengubah yang kulakukan atau untuk mengingatkanmu soal sesuatu.',
       fewmail:
@@ -972,6 +978,17 @@ export const id: Messages = {
       on: 'Jika aktif, ia bertindak tanpa bertanya; semua yang dilakukannya tampil di obrolannya.',
     },
     instruction: 'Email mana dan apa yang dilakukan dengannya',
+    purpose: {
+      again:
+        'Itu belum bilang email mana yang jadi milikku. Bilang email mana yang kuurus, dan kalau mau apa yang kulakukan dengannya, mis. “Tagihan dari Hetzner, tandai sudah dibaca”. Sampai saat itu aku tidak mengambil email apa pun.',
+      ask: 'Beri tahu aku untuk apa aku ada',
+      intro: (name: string) =>
+        `Hai, aku ${name}. Beri tahu aku untuk apa aku ada: email mana yang jadi bagianku dan apa yang harus kulakukan. Sampai kamu bilang, aku tidak mengambil email apa pun.`,
+      placeholder: 'mis. Tagihan dari Hetzner, tandai sudah dibaca',
+      status: 'Menunggu tahu untuk apa ia ada',
+      taken: (effect: string, inWords: boolean) =>
+        `Oke, email itu jadi bagianku mulai sekarang. Yang kulakukan: “${effect}”. ${inWords ? 'Tulis padaku untuk mengubahnya.' : 'Untuk mengubahnya, klik namaku di atas dan buka “Yang kulakukan”.'}`,
+    },
     instructionPlaceholder:
       'mis. Tandai tagihan dari Hetzner sudah dibaca, atau arsipkan notifikasi LinkedIn',
     mute: 'Bisukan',
@@ -990,7 +1007,6 @@ export const id: Messages = {
       plural('id', n, {
         other: (count) => `Aku mencatat ${count} janji.`,
       }),
-    presets: 'Templat',
     react: 'Beri reaksi',
     reaction: 'Reaksi',
     reply: 'Balas',

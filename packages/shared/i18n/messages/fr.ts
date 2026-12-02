@@ -1285,6 +1285,10 @@ export const fr: Messages = {
       effect === 'archive'
         ? `${name} : ${plural('fr', count, { one: (n) => `${n} e-mail`, other: (n) => `${n} e-mails` })} ce mois-ci, et aucun n’avait besoin de toi. Créer un bot qui les archive tout seul ?`
         : `${name} : ${plural('fr', count, { one: (n) => `${n} e-mail`, other: (n) => `${n} e-mails` })} ce mois-ci, et aucun n’avait besoin de toi. Créer un bot qui les marque comme lus tout seul ?`,
+    preset: (name: string, job: string) =>
+      `Créer un bot tout prêt, ${name} ? Son rôle : « ${job} ».`,
+    presetBoard: (name: string) =>
+      `Créer un bot tout prêt, ${name} ? Il garde les promesses et les dates limites de tes e-mails et te prévient quand l’une arrive à échéance.`,
     tidy: (count: number) =>
       plural('fr', count, {
         one: (n) =>
@@ -1338,6 +1342,8 @@ export const fr: Messages = {
       asks: 'Avant de toucher à un e-mail, je vous le demande ici. Laissez-moi agir seul, et je m’en occuperai sans vous.',
       board:
         'Bonjour ! Je suis les promesses et les échéances de votre courrier : ce qu’on vous doit, ce que vous avez promis et ce qui arrive bientôt, et je vous le rappelle le jour venu. Demandez-moi qui vous doit quoi.',
+      changeInProfile:
+        'Pour changer ce que je fais, cliquez sur mon nom en haut et ouvrez « Ce que je fais ».',
       change:
         'Écrivez-moi pour changer ce que je fais ou pour que je vous rappelle quelque chose.',
       fewmail:
@@ -1455,6 +1461,17 @@ export const fr: Messages = {
       on: 'Activé, il agit sans demander ; tout ce qu’il fait s’affiche dans son chat.',
     },
     instruction: 'Quels e-mails et quoi en faire',
+    purpose: {
+      again:
+        'Cela ne dit pas encore quels e-mails sont les miens. Dites-moi de quel courrier je m’occupe et, si vous voulez, ce que j’en fais, ex. « Les factures de Hetzner, marquez-les comme lues ». D’ici là, je ne prends aucun e-mail.',
+      ask: 'Dites-moi à quoi je sers',
+      intro: (name: string) =>
+        `Bonjour, je suis ${name}. Dites-moi à quoi je sers : quels e-mails sont les miens et quoi en faire. D’ici là, je ne prends aucun e-mail.`,
+      placeholder: 'ex. Les factures de Hetzner, marquez-les comme lues',
+      status: 'Attend de savoir à quoi il sert',
+      taken: (effect: string, inWords: boolean) =>
+        `Compris, ces e-mails sont les miens désormais. Ce que j’en fais : « ${effect} ». ${inWords ? 'Écrivez-moi pour changer cela.' : 'Pour changer cela, cliquez sur mon nom en haut et ouvrez « Ce que je fais ».'}`,
+    },
     instructionPlaceholder:
       'ex. Marquer comme lues les factures de Hetzner ou archiver les notifications LinkedIn',
     mute: 'Mettre en sourdine',
@@ -1475,7 +1492,6 @@ export const fr: Messages = {
         many: (count) => `J’ai noté ${count} promesses.`,
         other: (count) => `J’ai noté ${count} promesses.`,
       }),
-    presets: 'Modèles',
     react: 'Réagir',
     reaction: 'Réaction',
     reply: 'Répondre',

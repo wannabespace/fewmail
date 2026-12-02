@@ -8,7 +8,11 @@ import {
   hostOf,
   UNDO_SEND_SECONDS,
 } from '@fewmail/shared/agent'
-import type { ActionKind, ConsentToolName } from '@fewmail/shared/agent'
+import type {
+  ActionKind,
+  BotPreset,
+  ConsentToolName,
+} from '@fewmail/shared/agent'
 import { approveTitle, messages as dictionaries } from '@fewmail/shared/i18n'
 import type { Messages } from '@fewmail/shared/i18n'
 import { formatResetDay } from '@fewmail/shared/i18n/locales'
@@ -20,7 +24,12 @@ import { and, eq, gt, gte, sql } from 'drizzle-orm'
 import { jev } from '../lib/jev'
 import { capture } from '../lib/posthog'
 import { approveCard } from './approve'
-import { createBot } from './bots'
+import {
+  addPresetBot,
+  createBot,
+  declinePreset,
+  presetSuggestions,
+} from './bots'
 import {
   botSuggestions,
   declineBotSuggestion,
@@ -58,6 +67,7 @@ type Ref =
   | { messageIds: string[]; type: 'tidy' }
   | { fromEmail: string; messageId: string; type: 'sender' }
   | { fromEmail: string; type: 'suggestion' }
+  | { key: BotPreset; type: 'preset' }
   | { id: string; type: 'outbox' }
 
 /** Something the bot put to the user that a reply in words can settle: what the chat says, and what the reader reads. */
@@ -216,22 +226,24 @@ export const openItems = async (
 ) => {
   const isFewmail = bot === null || bot === 'fewmail'
   const isMine = (owner: string) => bot === null || owner === bot
-  const [queue, tidy, senders, suggestions, sending] = await Promise.all([
-    listQueue(userId),
-    listTidy(userId),
-    isFewmail ? newSenders(userId) : [],
-    isFewmail ? botSuggestions(userId) : [],
-    db
-      .select({ id: outbox.id, to: outbox.to })
-      .from(outbox)
-      .where(
-        and(
-          eq(outbox.userId, userId),
-          eq(outbox.status, 'scheduled'),
-          gt(outbox.sendAt, new Date())
-        )
-      ),
-  ])
+  const [queue, tidy, presets, senders, suggestions, sending] =
+    await Promise.all([
+      listQueue(userId),
+      listTidy(userId),
+      isFewmail ? presetSuggestions(userId) : [],
+      isFewmail ? newSenders(userId) : [],
+      isFewmail ? botSuggestions(userId) : [],
+      db
+        .select({ id: outbox.id, to: outbox.to })
+        .from(outbox)
+        .where(
+          and(
+            eq(outbox.userId, userId),
+            eq(outbox.status, 'scheduled'),
+            gt(outbox.sendAt, new Date())
+          )
+        ),
+    ])
   const asked = new Set(senders.map(({ fromEmail }) => fromEmail))
   const tidyIds = tidy
     .filter(({ analysis }) => isMine(analysis.botId ?? 'fewmail'))
@@ -254,6 +266,28 @@ export const openItems = async (
       .filter((card) => isMine(botOfCard(card)))
       .map((card) => cardItem(t, card)),
     ...(tidyIds.length > 0 ? [tidyItem] : []),
+    ...presets.map(({ key }): OpenItem => {
+      const words = t.starterBots[key]
+      const job = dictionaries.en.starterBots[key]
+      return {
+        cue: `offer to make the ready-made bot "${job.name}" for ${'instruction' in job ? job.instruction : 'the promises and last days in the mail'}`.slice(
+          0,
+          CUE_CHARS
+        ),
+        key: `preset:${key}`,
+        listed: true,
+        ref: { key, type: 'preset' },
+        sends: false,
+        text:
+          'instruction' in words
+            ? t.decide.preset(words.name, words.instruction)
+            : t.decide.presetBoard(words.name),
+        threadId: null,
+        updatedAt: null,
+        verbs: ['approve', 'skip'],
+        who: words.name,
+      }
+    }),
     ...senders.map((sender): OpenItem => ({
       answer: t.decide.say.unsubscribe,
       cue: `new mailing list "${nameOf(sender)}"`,
@@ -554,6 +588,10 @@ const runItem = async (
     )
   } else if (ref.type === 'outbox') {
     await cancelMail(userId, ref.id)
+  } else if (ref.type === 'preset') {
+    await (verb === 'approve'
+      ? addPresetBot(userId, ref.key)
+      : declinePreset(userId, ref.key))
   } else if (verb === 'always_archive' || verb === 'always_mark_read') {
     await createBot(userId, {
       effect: verb === 'always_archive' ? 'archive' : 'mark_read',

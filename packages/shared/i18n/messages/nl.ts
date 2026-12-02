@@ -830,6 +830,10 @@ export const nl: Messages = {
       effect === 'archive'
         ? `${name}: ${plural('nl', count, { one: (n) => `${n} mail`, other: (n) => `${n} mails` })} deze maand en geen ervan had je nodig. Een bot maken die ze zelf archiveert?`
         : `${name}: ${plural('nl', count, { one: (n) => `${n} mail`, other: (n) => `${n} mails` })} deze maand en geen ervan had je nodig. Een bot maken die ze zelf als gelezen markeert?`,
+    preset: (name: string, job: string) =>
+      `Een kant-en-klare bot maken, ${name}? Zijn taak: ‘${job}’.`,
+    presetBoard: (name: string) =>
+      `Een kant-en-klare bot maken, ${name}? Hij houdt de beloftes en deadlines uit je mail bij en herinnert je eraan als er een afloopt.`,
     tidy: (count: number) =>
       plural('nl', count, {
         one: (n) =>
@@ -881,6 +885,8 @@ export const nl: Messages = {
       asks: 'Voordat ik een e-mail aanraak, vraag ik het je hier. Laat me zelf handelen, dan regel ik het zonder jou.',
       board:
         'Hoi! Ik houd de beloftes en deadlines uit je mail bij: wat je nog krijgt, wat je hebt beloofd en wat binnenkort moet, en herinner je eraan als het zover is. Vraag me wie je wat schuldig is.',
+      changeInProfile:
+        'Klik bovenaan op mijn naam en open ‘Wat ik doe’ om te veranderen wat ik doe.',
       change:
         'Schrijf me om te veranderen wat ik doe of om je ergens aan te herinneren.',
       fewmail:
@@ -988,6 +994,17 @@ export const nl: Messages = {
       on: 'Staat dit aan, dan handelt hij zonder te vragen; alles wat hij doet staat in zijn chat.',
     },
     instruction: 'Welke e-mails en wat hij ermee doet',
+    purpose: {
+      again:
+        'Daaruit weet ik nog niet welke mails van mij zijn. Vertel welke mail ik bijhoud en, als je wilt, wat ik ermee doe, bijv. ‘Facturen van Hetzner, markeer ze als gelezen’. Tot dan neem ik geen mail.',
+      ask: 'Vertel me waar ik voor ben',
+      intro: (name: string) =>
+        `Hoi, ik ben ${name}. Vertel me waar ik voor ben: welke e-mails van mij zijn en wat ik ermee moet doen. Tot dan neem ik geen mail.`,
+      placeholder: 'bijv. Facturen van Hetzner, markeer ze als gelezen',
+      status: 'Wacht tot je zegt waar hij voor is',
+      taken: (effect: string, inWords: boolean) =>
+        `Begrepen, die mail is vanaf nu van mij. Wat ik ermee doe: ‘${effect}’. ${inWords ? 'Schrijf me om dat te veranderen.' : 'Klik bovenaan op mijn naam en open ‘Wat ik doe’ om dat te veranderen.'}`,
+    },
     instructionPlaceholder:
       'bijv. Facturen van Hetzner als gelezen markeren, of meldingen van LinkedIn archiveren',
     mute: 'Dempen',
@@ -1007,7 +1024,6 @@ export const nl: Messages = {
         one: () => 'Ik heb een belofte genoteerd.',
         other: (count) => `Ik heb ${count} beloftes genoteerd.`,
       }),
-    presets: 'Sjablonen',
     react: 'Reageren',
     reaction: 'Reactie',
     reply: 'Beantwoorden',

@@ -640,6 +640,10 @@ export const zh: Messages = {
       effect === 'archive'
         ? `${name}：本月 ${plural('zh', count, { other: (n) => `${n} 封邮件` })}，没有一封需要你。要建一个自动归档它们的机器人吗？`
         : `${name}：本月 ${plural('zh', count, { other: (n) => `${n} 封邮件` })}，没有一封需要你。要建一个自动标为已读的机器人吗？`,
+    preset: (name: string, job: string) =>
+      `要建一个现成的机器人「${name}」吗？它的工作：「${job}」。`,
+    presetBoard: (name: string) =>
+      `要建一个现成的机器人「${name}」吗？它记下邮件里的承诺和截止日期，到期时提醒你。`,
     tidy: (count: number) =>
       plural('zh', count, {
         other: (n) => `按我的建议整理 ${n} 封安静的邮件（归档或标为已读）？`,
@@ -674,6 +678,7 @@ export const zh: Messages = {
       asks: '动任何邮件之前，我都会在这里问你。让我自己处理，就不用你操心了。',
       board:
         '你好！我记录你邮件里的承诺和截止日期：别人欠你的、你答应的、快到期的，到期时我会提醒你。问问我谁欠你什么。',
+      changeInProfile: '想改变我做的事，点上方我的名字，打开“我在做什么”。',
       change: '想改变我做的事，或者让我提醒你什么，直接告诉我就行。',
       fewmail:
         '你好，我是 Fewmail Bot。我会读你的机器人都没接手的所有邮件，只给你看需要你处理的。没有你的批准，Gmail 里什么都不会变。关于邮件的问题尽管问我，也可以让我提醒你什么，或帮你创建一个不用你操心就能处理部分邮件的机器人。',
@@ -754,6 +759,17 @@ export const zh: Messages = {
       on: '开启时，它会直接处理，做过的一切都会显示在它的聊天里。',
     },
     instruction: '哪些邮件，以及怎么处理',
+    purpose: {
+      again:
+        '这还没说明哪些邮件归我管。告诉我该管哪些邮件，愿意的话再说怎么处理，例如“来自 Hetzner 的发票，标为已读”。在那之前我不接收任何邮件。',
+      ask: '告诉我我是做什么的',
+      intro: (name: string) =>
+        `你好，我是「${name}」。告诉我我是做什么的：哪些邮件归我，要怎么处理。在你告诉我之前，我不接任何邮件。`,
+      placeholder: '例如：来自 Hetzner 的发票，标为已读',
+      status: '等你告诉它做什么',
+      taken: (effect: string, inWords: boolean) =>
+        `明白了，从现在起这些邮件归我。我会这样处理：“${effect}”。${inWords ? '想改的话直接告诉我。' : '想改的话，点上方我的名字，打开“我在做什么”。'}`,
+    },
     instructionPlaceholder:
       '例如：来自 Hetzner 的发票标为已读，LinkedIn 通知归档',
     mute: '静音',
@@ -769,7 +785,6 @@ export const zh: Messages = {
       replied: '那之后，那个会话里有了回复。',
     },
     promises: (n: number) => `我记下了 ${n} 个承诺。`,
-    presets: '模板',
     react: '添加回应',
     reaction: '回应',
     reply: '回复',

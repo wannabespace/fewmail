@@ -826,6 +826,10 @@ export const en = {
       effect === 'archive'
         ? `${name} sent ${count} emails this month and none needed you. Make a bot that archives them on its own?`
         : `${name} sent ${count} emails this month and none needed you. Make a bot that marks them read on its own?`,
+    preset: (name: string, job: string) =>
+      `Make a ready-made bot, ${name}? Its job: “${job}”.`,
+    presetBoard: (name: string) =>
+      `Make a ready-made bot, ${name}? It keeps the promises and last days from your mail and reminds you when one comes due.`,
     tidy: (total: number) =>
       plural('en', total, {
         one: () => 'Tidy one quiet email as I suggest (archive or mark read)?',
@@ -876,6 +880,8 @@ export const en = {
       asks: 'Before I touch an email, I ask you here. Let me act on my own, and I will handle it without you.',
       board:
         'Hi! I keep the promises and last days from your mail: what you are owed, what you promised and what is due soon, and I remind you when one comes due. Ask me who owes you what.',
+      changeInProfile:
+        'To change what I do, click my name at the top and open “What I do”.',
       change:
         'Write to me to change what I do, or to have me remind you of something.',
       fewmail:
@@ -982,6 +988,17 @@ export const en = {
       on: 'On, it acts without asking; everything it does shows in its chat.',
     },
     instruction: 'Which emails, and what to do with them',
+    purpose: {
+      again:
+        'That doesn’t say which emails are mine yet. Tell me which mail to look after, and what to do with it if you like, e.g. “Invoices from Hetzner, mark them read”. Until then I take no mail.',
+      ask: 'Tell me what I’m for',
+      intro: (name: string) =>
+        `Hi, I’m ${name}. Tell me what I’m for: which emails are mine and what to do with them. Until you do, I take no mail.`,
+      placeholder: 'e.g. Invoices from Hetzner, mark them read',
+      status: 'Waiting to hear what it’s for',
+      taken: (effect: string, inWords: boolean) =>
+        `Got it, that mail is mine from now on. What I do with it: “${effect}”. ${inWords ? 'Write to me to change it.' : 'To change it, click my name at the top and open “What I do”.'}`,
+    },
     instructionPlaceholder:
       'e.g. Mark invoices from Hetzner read, or archive LinkedIn notifications',
     mute: 'Mute',
@@ -1001,7 +1018,6 @@ export const en = {
         one: () => 'I wrote down a promise.',
         other: (count) => `I wrote down ${count} promises.`,
       }),
-    presets: 'Templates',
     react: 'React',
     reaction: 'Reaction',
     reply: 'Reply',

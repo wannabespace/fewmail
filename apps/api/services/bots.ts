@@ -18,7 +18,7 @@ import { jev } from '../lib/jev'
 import { announceChange } from '../lib/live'
 import { expectRow } from '../lib/rows'
 import { NotFoundError } from './mail-errors'
-import { requireAgent } from './plan'
+import { getPlanInfo, hasAgent, requireAgent } from './plan'
 import { getSettings } from './settings'
 
 /** Jev matches bots on every plan and moving or collecting mail needs nothing more; drafting and pinning to Home need the agent. */
@@ -88,29 +88,40 @@ const EFFECT_ODDS = 0.6
 const SURE_EFFECTS: ReadonlySet<BotEffect> = new Set(['trash', 'unsubscribe'])
 const SURE_ODDS = 0.8
 
-/** What the user's words ask a bot to do with its mail; null when they do not say or Jev is unsure. A simple bot only moves mail. */
-export const readBotEffect = async (text: string, simple: boolean) => {
-  const effects = simple ? GMAIL_EFFECTS : BOT_EFFECTS
-  const { answers } = await jev.systemOne({
-    questions: {
-      effect: choice(
-        'What the user asks their email bot to do with its emails',
-        Object.fromEntries(
-          ([UNSAID, ...effects] as const).map((each) => [
-            each,
-            EFFECT_CRITERIA[each],
-          ])
-        ) as Record<MailBotEffect | typeof UNSAID, string>
-      ),
-    },
-    state: text,
-  })
-  const { choice: picked, probabilities } = answers.effect
+const effectQuestion = (effects: readonly MailBotEffect[]) =>
+  choice(
+    'What the user asks their email bot to do with its emails',
+    Object.fromEntries(
+      ([UNSAID, ...effects] as const).map((each) => [
+        each,
+        EFFECT_CRITERIA[each],
+      ])
+    ) as Record<MailBotEffect | typeof UNSAID, string>
+  )
+
+interface Picked<Choice extends string> {
+  choice: Choice
+  probabilities: Partial<Record<Choice, number>>
+}
+
+const effectOf = ({
+  choice: picked,
+  probabilities,
+}: Picked<MailBotEffect | typeof UNSAID>) => {
   if (picked === UNSAID) {
     return null
   }
   const odds = SURE_EFFECTS.has(picked) ? SURE_ODDS : EFFECT_ODDS
   return (probabilities[picked] ?? 0) >= odds ? picked : null
+}
+
+/** What the user's words ask a bot to do with its mail; null when they do not say or Jev is unsure. A simple bot only moves mail. */
+export const readBotEffect = async (text: string, simple: boolean) => {
+  const { answers } = await jev.systemOne({
+    questions: { effect: effectQuestion(simple ? GMAIL_EFFECTS : BOT_EFFECTS) },
+    state: text,
+  })
+  return effectOf(answers.effect)
 }
 
 export const sameText = (a: string, b: string) =>
@@ -167,7 +178,7 @@ export const updateBot = async (
 export const createBot = async (
   userId: string,
   input: { effect: MailBotEffect; enabled?: boolean; name: string } & (
-    | { instruction: string }
+    | { instruction?: string }
     | { match: SimpleMatch }
   )
 ) => {
@@ -177,7 +188,9 @@ export const createBot = async (
     'match' in input
       ? bot.match?.field === input.match.field &&
         sameText(bot.match.value, input.match.value)
-      : bot.instruction !== null && sameText(bot.instruction, input.instruction)
+      : input.instruction !== undefined &&
+        bot.instruction !== null &&
+        sameText(bot.instruction, input.instruction)
   )
   if (twin) {
     return updateBot(userId, twin.id, {
@@ -194,7 +207,58 @@ export const createBot = async (
   return expectRow(bot)
 }
 
-/** A preset from New bot; one the user already has opens as it is, since its name, its acting on its own and its pause are the user's now. */
+const PURPOSE_CHARS = 2000
+
+/** A greeting or a question names no mail: taken as the job, it would make the bot collect mail matching "hi". Only a sure no keeps the bot asking, so loose words ("my bank's mail") are still a job. */
+export const purposeFrom = (
+  read: {
+    effect: Picked<MailBotEffect | typeof UNSAID>
+    mail: Picked<'job' | 'none'>
+  },
+  canDraft: boolean
+): MailBotEffect | null => {
+  if ((read.mail.probabilities.none ?? 0) >= EFFECT_ODDS) {
+    return null
+  }
+  const effect = effectOf(read.effect)
+  return effect &&
+    (canDraft || (effect !== 'draft_reply' && effect !== 'always_show'))
+    ? effect
+    : 'collect'
+}
+
+/**
+ * A new bot's first message that names its mail is what it is for: its words become its instruction and what they say
+ * to do its effect, with no model (Jev reads it). Null, and nothing saved, when the message names no mail.
+ */
+export const takePurpose = async (
+  userId: string,
+  bot: Pick<typeof bots.$inferSelect, 'id'>,
+  text: string,
+  canDraft: boolean
+) => {
+  const instruction = text.slice(0, PURPOSE_CHARS)
+  const { answers } = await jev.systemOne({
+    questions: {
+      effect: effectQuestion(BOT_EFFECTS),
+      mail: choice(
+        'Whether this first message to a new email bot says which emails are its job',
+        {
+          job: 'It says which emails the bot looks after, even loosely: a sender, a company, a kind of sender (my bank, my landlord, shops), a topic or a kind of mail, with or without what to do with them',
+          none: 'It names no emails at all: only a greeting, a question to the bot about itself, thanks or small talk',
+        }
+      ),
+    },
+    state: instruction,
+  })
+  const effect = purposeFrom(answers, canDraft)
+  if (effect) {
+    await updateBot(userId, bot.id, { effect, instruction })
+  }
+  return effect
+}
+
+/** A ready-made bot the user said yes to in Fewmail Bot's chat; one the user already has opens as it is, since its name, its acting on its own and its pause are the user's now. */
 export const addPresetBot = async (userId: string, key: BotPreset) => {
   const preset = BOT_PRESETS.find((each) => each.key === key)
   if (!preset) {
@@ -223,6 +287,36 @@ export const addPresetBot = async (userId: string, key: BotPreset) => {
   const [created] = await db.insert(bots).values(row).returning()
   await announceChange(userId, ['bots'])
   return expectRow(created)
+}
+
+/**
+ * The ready-made bots Fewmail Bot offers in its chat, in `BOT_PRESETS` order: never one whose effect a bot of the user's
+ * already has, one they said no to, or Important without the agent (keeping mail in a chat needs it).
+ */
+export const presetSuggestions = async (userId: string) => {
+  const [own, settings, plan] = await Promise.all([
+    listBots(userId),
+    getSettings(userId),
+    getPlanInfo(userId),
+  ])
+  const declined = new Set(settings?.declinedPresets)
+  return BOT_PRESETS.filter(
+    ({ effect, key }) =>
+      !declined.has(key) &&
+      !own.some((bot) => bot.effect === effect) &&
+      (effect !== 'always_show' || hasAgent(plan))
+  )
+}
+
+/** A no to a ready-made bot is kept, so Fewmail Bot never offers it again; New bot still makes one from words. */
+export const declinePreset = async (userId: string, key: BotPreset) => {
+  await db
+    .update(userSettings)
+    .set({
+      declinedPresets: sql`array_append(array_remove(${userSettings.declinedPresets}, ${key}), ${key})`,
+    })
+    .where(eq(userSettings.userId, userId))
+  await announceChange(userId, ['today'])
 }
 
 /** Its chat goes with it, and so does what the sidebar kept of it; what it did stays in the mail and under Fewmail's. */
