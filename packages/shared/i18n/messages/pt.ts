@@ -842,6 +842,10 @@ export const pt: Messages = {
       effect === 'archive'
         ? `${name}: ${plural('pt', count, { one: (n) => `${n} e-mail`, other: (n) => `${n} e-mails` })} este mês e nenhum precisou de ti. Crio um bot que os arquiva sozinho?`
         : `${name}: ${plural('pt', count, { one: (n) => `${n} e-mail`, other: (n) => `${n} e-mails` })} este mês e nenhum precisou de ti. Crio um bot que os marca como lidos sozinho?`,
+    preset: (name: string, job: string) =>
+      `Crio um bot já pronto, ${name}? A sua tarefa: «${job}».`,
+    presetBoard: (name: string) =>
+      `Crio um bot já pronto, ${name}? Guarda as promessas e os prazos do teu e-mail e avisa-te quando um chega.`,
     tidy: (count: number) =>
       plural('pt', count, {
         one: (n) =>
@@ -1008,6 +1012,15 @@ export const pt: Messages = {
       on: 'Ligado, ele age sem perguntar; tudo o que faz aparece no chat dele.',
     },
     instruction: 'Quais e-mails e o que fazer com eles',
+    purpose: {
+      ask: 'Me diga para que eu sirvo',
+      intro: (name: string) =>
+        `Oi, eu sou ${name}. Me diga para que eu sirvo: quais e-mails são meus e o que fazer com eles. Até lá, não pego nenhum e-mail.`,
+      placeholder: 'ex.: Faturas da Hetzner, marque como lidas',
+      status: 'Esperando saber para que serve',
+      taken: (effect: string) =>
+        `Entendi, esses e-mails são meus a partir de agora. O que faço com eles: ${effect}. Me escreva para mudar isso.`,
+    },
     instructionPlaceholder:
       'ex.: Marcar como lidas as faturas da Hetzner ou arquivar as notificações do LinkedIn',
     mute: 'Silenciar',
@@ -1028,7 +1041,6 @@ export const pt: Messages = {
         many: (count) => `Anotei ${count} promessas.`,
         other: (count) => `Anotei ${count} promessas.`,
       }),
-    presets: 'Modelos',
     react: 'Reagir',
     reaction: 'Reação',
     reply: 'Responder',

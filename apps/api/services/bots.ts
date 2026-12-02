@@ -18,7 +18,7 @@ import { jev } from '../lib/jev'
 import { announceChange } from '../lib/live'
 import { expectRow } from '../lib/rows'
 import { NotFoundError } from './mail-errors'
-import { requireAgent } from './plan'
+import { getPlanInfo, hasAgent, requireAgent } from './plan'
 import { getSettings } from './settings'
 
 /** Jev matches bots on every plan and moving or collecting mail needs nothing more; drafting and pinning to Home need the agent. */
@@ -167,7 +167,7 @@ export const updateBot = async (
 export const createBot = async (
   userId: string,
   input: { effect: MailBotEffect; enabled?: boolean; name: string } & (
-    | { instruction: string }
+    | { instruction?: string }
     | { match: SimpleMatch }
   )
 ) => {
@@ -177,7 +177,9 @@ export const createBot = async (
     'match' in input
       ? bot.match?.field === input.match.field &&
         sameText(bot.match.value, input.match.value)
-      : bot.instruction !== null && sameText(bot.instruction, input.instruction)
+      : input.instruction !== undefined &&
+        bot.instruction !== null &&
+        sameText(bot.instruction, input.instruction)
   )
   if (twin) {
     return updateBot(userId, twin.id, {
@@ -194,7 +196,26 @@ export const createBot = async (
   return expectRow(bot)
 }
 
-/** A preset from New bot; one the user already has opens as it is, since its name, its acting on its own and its pause are the user's now. */
+const PURPOSE_CHARS = 2000
+
+/** A new bot's first message is what it is for: its words become its instruction and what they say to do its effect, with no model (Jev reads it). */
+export const takePurpose = async (
+  userId: string,
+  bot: Pick<typeof bots.$inferSelect, 'id'>,
+  text: string,
+  canDraft: boolean
+) => {
+  const instruction = text.slice(0, PURPOSE_CHARS)
+  const read = await readBotEffect(instruction, false)
+  const effect =
+    read && (canDraft || (read !== 'draft_reply' && read !== 'always_show'))
+      ? read
+      : 'collect'
+  await updateBot(userId, bot.id, { effect, instruction })
+  return effect
+}
+
+/** A ready-made bot the user said yes to in Fewmail Bot's chat; one the user already has opens as it is, since its name, its acting on its own and its pause are the user's now. */
 export const addPresetBot = async (userId: string, key: BotPreset) => {
   const preset = BOT_PRESETS.find((each) => each.key === key)
   if (!preset) {
@@ -223,6 +244,36 @@ export const addPresetBot = async (userId: string, key: BotPreset) => {
   const [created] = await db.insert(bots).values(row).returning()
   await announceChange(userId, ['bots'])
   return expectRow(created)
+}
+
+/**
+ * The ready-made bots Fewmail Bot offers in its chat, in `BOT_PRESETS` order: never one whose effect a bot of the user's
+ * already has, one they said no to, or Important without the agent (keeping mail in a chat needs it).
+ */
+export const presetSuggestions = async (userId: string) => {
+  const [own, settings, plan] = await Promise.all([
+    listBots(userId),
+    getSettings(userId),
+    getPlanInfo(userId),
+  ])
+  const declined = new Set(settings?.declinedPresets)
+  return BOT_PRESETS.filter(
+    ({ effect, key }) =>
+      !declined.has(key) &&
+      !own.some((bot) => bot.effect === effect) &&
+      (effect !== 'always_show' || hasAgent(plan))
+  )
+}
+
+/** A no to a ready-made bot is kept, so Fewmail Bot never offers it again; New bot still makes one from words. */
+export const declinePreset = async (userId: string, key: BotPreset) => {
+  await db
+    .update(userSettings)
+    .set({
+      declinedPresets: sql`array_append(array_remove(${userSettings.declinedPresets}, ${key}), ${key})`,
+    })
+    .where(eq(userSettings.userId, userId))
+  await announceChange(userId, ['today'])
 }
 
 /** Its chat goes with it, and so does what the sidebar kept of it; what it did stays in the mail and under Fewmail's. */

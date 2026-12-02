@@ -1284,6 +1284,10 @@ export const es: Messages = {
       effect === 'archive'
         ? `${name}: ${plural('es', count, { one: (n) => `${n} correo`, other: (n) => `${n} correos` })} este mes y ninguno te necesitó. ¿Hago un bot que los archive solo?`
         : `${name}: ${plural('es', count, { one: (n) => `${n} correo`, other: (n) => `${n} correos` })} este mes y ninguno te necesitó. ¿Hago un bot que los marque como leídos solo?`,
+    preset: (name: string, job: string) =>
+      `¿Hago un bot ya listo, ${name}? Su tarea: «${job}».`,
+    presetBoard: (name: string) =>
+      `¿Hago un bot ya listo, ${name}? Guarda las promesas y las fechas límite de tu correo y te avisa cuando vence una.`,
     tidy: (count: number) =>
       plural('es', count, {
         one: (n) =>
@@ -1451,6 +1455,15 @@ export const es: Messages = {
       on: 'Encendido, actúa sin preguntar; todo lo que hace aparece en su chat.',
     },
     instruction: 'Qué correos y qué hacer con ellos',
+    purpose: {
+      ask: 'Dime para qué soy',
+      intro: (name: string) =>
+        `Hola, soy ${name}. Dime para qué soy: qué correos son míos y qué hacer con ellos. Hasta entonces no tomo ningún correo.`,
+      placeholder: 'p. ej. Facturas de Hetzner, márcalas como leídas',
+      status: 'Espera saber para qué es',
+      taken: (effect: string) =>
+        `Entendido, ese correo es mío a partir de ahora. Qué hago con él: ${effect}. Escríbeme para cambiarlo.`,
+    },
     instructionPlaceholder:
       'p. ej. Marcar como leídas las facturas de Hetzner o archivar las notificaciones de LinkedIn',
     mute: 'Silenciar',
@@ -1471,7 +1484,6 @@ export const es: Messages = {
         many: (count) => `Anoté ${count} promesas.`,
         other: (count) => `Anoté ${count} promesas.`,
       }),
-    presets: 'Plantillas',
     react: 'Reaccionar',
     reaction: 'Reacción',
     reply: 'Responder',

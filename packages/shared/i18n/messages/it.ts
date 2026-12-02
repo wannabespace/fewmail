@@ -1280,6 +1280,10 @@ export const it: Messages = {
       effect === 'archive'
         ? `${name}: ${plural('it', count, { one: (n) => `${n} email`, other: (n) => `${n} email` })} questo mese e nessuna aveva bisogno di te. Creo un bot che le archivia da solo?`
         : `${name}: ${plural('it', count, { one: (n) => `${n} email`, other: (n) => `${n} email` })} questo mese e nessuna aveva bisogno di te. Creo un bot che le segna come lette da solo?`,
+    preset: (name: string, job: string) =>
+      `Creo un bot già pronto, ${name}? Il suo compito: «${job}».`,
+    presetBoard: (name: string) =>
+      `Creo un bot già pronto, ${name}? Tiene le promesse e le scadenze delle tue email e ti avvisa quando una arriva.`,
     tidy: (count: number) =>
       plural('it', count, {
         one: (n) =>
@@ -1447,6 +1451,15 @@ export const it: Messages = {
       on: 'Se è acceso, agisce senza chiedere; tutto ciò che fa si vede nella sua chat.',
     },
     instruction: 'Quali email e cosa farne',
+    purpose: {
+      ask: 'Dimmi a cosa servo',
+      intro: (name: string) =>
+        `Ciao, sono ${name}. Dimmi a cosa servo: quali email sono mie e cosa farne. Finché non me lo dici, non prendo nessuna email.`,
+      placeholder: 'es. Fatture di Hetzner, segnale come lette',
+      status: 'Aspetta di sapere a cosa serve',
+      taken: (effect: string) =>
+        `Capito, quelle email da ora sono mie. Cosa ne faccio: ${effect}. Scrivimi per cambiarlo.`,
+    },
     instructionPlaceholder:
       'es. Segna come lette le fatture di Hetzner o archivia le notifiche di LinkedIn',
     mute: 'Silenzia',
@@ -1467,7 +1480,6 @@ export const it: Messages = {
         many: (count) => `Ho annotato ${count} promesse.`,
         other: (count) => `Ho annotato ${count} promesse.`,
       }),
-    presets: 'Modelli',
     react: 'Reagisci',
     reaction: 'Reazione',
     reply: 'Rispondi',

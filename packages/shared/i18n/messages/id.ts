@@ -827,6 +827,10 @@ export const id: Messages = {
       effect === 'archive'
         ? `${name}: ${plural('id', count, { other: (n) => `${n} email` })} bulan ini dan tak satu pun butuh kamu. Buat bot yang mengarsipkannya sendiri?`
         : `${name}: ${plural('id', count, { other: (n) => `${n} email` })} bulan ini dan tak satu pun butuh kamu. Buat bot yang menandainya sudah dibaca sendiri?`,
+    preset: (name: string, job: string) =>
+      `Buat bot siap pakai, ${name}? Tugasnya: “${job}”.`,
+    presetBoard: (name: string) =>
+      `Buat bot siap pakai, ${name}? Ia mencatat janji dan tenggat dari email kamu dan mengingatkan saat ada yang jatuh tempo.`,
     tidy: (count: number) =>
       plural('id', count, {
         other: (n) =>
@@ -972,6 +976,15 @@ export const id: Messages = {
       on: 'Jika aktif, ia bertindak tanpa bertanya; semua yang dilakukannya tampil di obrolannya.',
     },
     instruction: 'Email mana dan apa yang dilakukan dengannya',
+    purpose: {
+      ask: 'Beri tahu aku untuk apa aku ada',
+      intro: (name: string) =>
+        `Hai, aku ${name}. Beri tahu aku untuk apa aku ada: email mana yang jadi bagianku dan apa yang harus kulakukan. Sampai kamu bilang, aku tidak mengambil email apa pun.`,
+      placeholder: 'mis. Tagihan dari Hetzner, tandai sudah dibaca',
+      status: 'Menunggu tahu untuk apa ia ada',
+      taken: (effect: string) =>
+        `Oke, email itu jadi bagianku mulai sekarang. Yang kulakukan: ${effect}. Tulis padaku untuk mengubahnya.`,
+    },
     instructionPlaceholder:
       'mis. Tandai tagihan dari Hetzner sudah dibaca, atau arsipkan notifikasi LinkedIn',
     mute: 'Bisukan',
@@ -990,7 +1003,6 @@ export const id: Messages = {
       plural('id', n, {
         other: (count) => `Aku mencatat ${count} janji.`,
       }),
-    presets: 'Templat',
     react: 'Beri reaksi',
     reaction: 'Reaksi',
     reply: 'Balas',

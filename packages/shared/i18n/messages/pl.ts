@@ -851,6 +851,10 @@ export const pl: Messages = {
       effect === 'archive'
         ? `${name}: ${plural('pl', count, { one: (n) => `${n} mail`, few: (n) => `${n} maile`, many: (n) => `${n} maili`, other: (n) => `${n} maila` })} w tym miesiącu i żaden cię nie potrzebował. Zrobić bota, który sam je archiwizuje?`
         : `${name}: ${plural('pl', count, { one: (n) => `${n} mail`, few: (n) => `${n} maile`, many: (n) => `${n} maili`, other: (n) => `${n} maila` })} w tym miesiącu i żaden cię nie potrzebował. Zrobić bota, który sam oznacza je jako przeczytane?`,
+    preset: (name: string, job: string) =>
+      `Zrobić gotowego bota „${name}”? Jego zadanie: „${job}”.`,
+    presetBoard: (name: string) =>
+      `Zrobić gotowego bota „${name}”? Pilnuje obietnic i terminów z twojej poczty i przypomina, gdy któryś mija.`,
     tidy: (count: number) =>
       plural('pl', count, {
         one: (n) =>
@@ -1030,6 +1034,15 @@ export const pl: Messages = {
       on: 'Włączony działa bez pytania; wszystko, co zrobi, widać w jego czacie.',
     },
     instruction: 'Które maile i co z nimi robić',
+    purpose: {
+      ask: 'Powiedz mi, do czego jestem',
+      intro: (name: string) =>
+        `Cześć, jestem ${name}. Powiedz mi, do czego jestem: które maile są moje i co z nimi robić. Dopóki nie powiesz, nie biorę żadnego maila.`,
+      placeholder: 'np. Faktury od Hetzner, oznaczaj jako przeczytane',
+      status: 'Czeka, aż powiesz, do czego jest',
+      taken: (effect: string) =>
+        `Jasne, te maile są od teraz moje. Co z nimi robię: ${effect}. Napisz do mnie, żeby to zmienić.`,
+    },
     instructionPlaceholder:
       'np. Oznaczaj faktury od Hetzner jako przeczytane albo archiwizuj powiadomienia z LinkedIn',
     mute: 'Wycisz',
@@ -1051,7 +1064,6 @@ export const pl: Messages = {
         many: (count) => `Zapisałem ${count} obietnic.`,
         other: (count) => `Zapisałem ${count} obietnicy.`,
       }),
-    presets: 'Szablony',
     react: 'Zareaguj',
     reaction: 'Reakcja',
     reply: 'Odpowiedz',

@@ -819,6 +819,10 @@ export const tr: Messages = {
       effect === 'archive'
         ? `${name}: bu ay ${plural('tr', count, { other: (n) => `${n} e-posta` })}, hiçbiri sana gerekmedi. Bunları kendisi arşivleyen bir bot yapayım mı?`
         : `${name}: bu ay ${plural('tr', count, { other: (n) => `${n} e-posta` })}, hiçbiri sana gerekmedi. Bunları kendisi okundu yapan bir bot yapayım mı?`,
+    preset: (name: string, job: string) =>
+      `Hazır bir bot yapayım mı: ${name}? Görevi: “${job}”.`,
+    presetBoard: (name: string) =>
+      `Hazır bir bot yapayım mı: ${name}? Postandaki sözleri ve son tarihleri tutar, vakti gelince sana hatırlatır.`,
     tidy: (count: number) =>
       plural('tr', count, {
         other: (n) =>
@@ -964,6 +968,15 @@ export const tr: Messages = {
       on: 'Açıkken sormadan iş görür; yaptığı her şey sohbetinde görünür.',
     },
     instruction: 'Hangi e-postalar ve onlarla ne yapacağı',
+    purpose: {
+      ask: 'Bana ne için olduğumu söyle',
+      intro: (name: string) =>
+        `Merhaba, ben ${name}. Bana ne için olduğumu söyle: hangi e-postalar benim ve onlarla ne yapayım. Söyleyene kadar hiçbir e-posta almıyorum.`,
+      placeholder: 'örn. Hetzner faturaları, okundu say',
+      status: 'Ne için olduğunu duymayı bekliyor',
+      taken: (effect: string) =>
+        `Anladım, bu e-postalar artık benim. Onlarla ne yapıyorum: ${effect}. Değiştirmek için bana yaz.`,
+    },
     instructionPlaceholder:
       'örn. Hetzner faturalarını okundu say veya LinkedIn bildirimlerini arşivle',
     mute: 'Sessize al',
@@ -982,7 +995,6 @@ export const tr: Messages = {
       plural('tr', n, {
         other: (count) => `${count} sözü not ettim.`,
       }),
-    presets: 'Şablonlar',
     react: 'Tepki ver',
     reaction: 'Tepki',
     reply: 'Yanıtla',

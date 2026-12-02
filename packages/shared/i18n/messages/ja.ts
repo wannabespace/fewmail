@@ -653,6 +653,10 @@ export const ja: Messages = {
       effect === 'archive'
         ? `${name}: 今月${plural('ja', count, { other: (n) => `${n}通` })}、どれもあなたを必要としませんでした。自動でアーカイブするボットを作りますか?`
         : `${name}: 今月${plural('ja', count, { other: (n) => `${n}通` })}、どれもあなたを必要としませんでした。自動で既読にするボットを作りますか?`,
+    preset: (name: string, job: string) =>
+      `既製のボット「${name}」を作りますか? 役目:「${job}」`,
+    presetBoard: (name: string) =>
+      `既製のボット「${name}」を作りますか? メールの約束と期限を記録し、期日が来たらお知らせします。`,
     tidy: (count: number) =>
       plural('ja', count, {
         other: (n) =>
@@ -775,6 +779,15 @@ export const ja: Messages = {
       on: 'オンのときは確認せずに動きます。行ったことはすべてチャットに表示されます。',
     },
     instruction: '担当するメールと、その扱い',
+    purpose: {
+      ask: '私が何をすればいいか教えてください',
+      intro: (name: string) =>
+        `こんにちは、「${name}」です。私が何をすればいいか教えてください：どのメールが担当で、それをどうするか。教えてもらうまで、メールは受け取りません。`,
+      placeholder: '例：Hetzner からの請求書、既読にする',
+      status: '役目を教えてもらうのを待っています',
+      taken: (effect: string) =>
+        `わかりました。これからそのメールは私の担当です。やること：${effect}。変えたいときはここに書いてください。`,
+    },
     instructionPlaceholder:
       '例：Hetzner からの請求書は既読にする、LinkedIn の通知はアーカイブする',
     mute: 'ミュート',
@@ -790,7 +803,6 @@ export const ja: Messages = {
       replied: 'その後、そのスレッドに返信が届きました。',
     },
     promises: (n: number) => `約束を${n}件書き留めました。`,
-    presets: 'テンプレート',
     react: 'リアクション',
     reaction: 'リアクション',
     reply: '返信',

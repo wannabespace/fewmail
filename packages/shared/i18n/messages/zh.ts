@@ -640,6 +640,10 @@ export const zh: Messages = {
       effect === 'archive'
         ? `${name}：本月 ${plural('zh', count, { other: (n) => `${n} 封邮件` })}，没有一封需要你。要建一个自动归档它们的机器人吗？`
         : `${name}：本月 ${plural('zh', count, { other: (n) => `${n} 封邮件` })}，没有一封需要你。要建一个自动标为已读的机器人吗？`,
+    preset: (name: string, job: string) =>
+      `要建一个现成的机器人「${name}」吗？它的工作：「${job}」。`,
+    presetBoard: (name: string) =>
+      `要建一个现成的机器人「${name}」吗？它记下邮件里的承诺和截止日期，到期时提醒你。`,
     tidy: (count: number) =>
       plural('zh', count, {
         other: (n) => `按我的建议整理 ${n} 封安静的邮件（归档或标为已读）？`,
@@ -754,6 +758,15 @@ export const zh: Messages = {
       on: '开启时，它会直接处理，做过的一切都会显示在它的聊天里。',
     },
     instruction: '哪些邮件，以及怎么处理',
+    purpose: {
+      ask: '告诉我我是做什么的',
+      intro: (name: string) =>
+        `你好，我是「${name}」。告诉我我是做什么的：哪些邮件归我，要怎么处理。在你告诉我之前，我不接任何邮件。`,
+      placeholder: '例如：来自 Hetzner 的发票，标为已读',
+      status: '等你告诉它做什么',
+      taken: (effect: string) =>
+        `明白了，从现在起这些邮件归我。我会这样处理：${effect}。想改的话直接告诉我。`,
+    },
     instructionPlaceholder:
       '例如：来自 Hetzner 的发票标为已读，LinkedIn 通知归档',
     mute: '静音',
@@ -769,7 +782,6 @@ export const zh: Messages = {
       replied: '那之后，那个会话里有了回复。',
     },
     promises: (n: number) => `我记下了 ${n} 个承诺。`,
-    presets: '模板',
     react: '添加回应',
     reaction: '回应',
     reply: '回复',
