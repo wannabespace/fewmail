@@ -982,8 +982,8 @@ export const id: Messages = {
         `Hai, aku ${name}. Beri tahu aku untuk apa aku ada: email mana yang jadi bagianku dan apa yang harus kulakukan. Sampai kamu bilang, aku tidak mengambil email apa pun.`,
       placeholder: 'mis. Tagihan dari Hetzner, tandai sudah dibaca',
       status: 'Menunggu tahu untuk apa ia ada',
-      taken: (effect: string) =>
-        `Oke, email itu jadi bagianku mulai sekarang. Yang kulakukan: ${effect}. Tulis padaku untuk mengubahnya.`,
+      taken: (effect: string, inWords: boolean) =>
+        `Oke, email itu jadi bagianku mulai sekarang. Yang kulakukan: “${effect}”. ${inWords ? 'Tulis padaku untuk mengubahnya.' : 'Untuk mengubahnya, klik namaku di atas dan buka “Yang kulakukan”.'}`,
     },
     instructionPlaceholder:
       'mis. Tandai tagihan dari Hetzner sudah dibaca, atau arsipkan notifikasi LinkedIn',

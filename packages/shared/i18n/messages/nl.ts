@@ -998,8 +998,8 @@ export const nl: Messages = {
         `Hoi, ik ben ${name}. Vertel me waar ik voor ben: welke e-mails van mij zijn en wat ik ermee moet doen. Tot dan neem ik geen mail.`,
       placeholder: 'bijv. Facturen van Hetzner, markeer ze als gelezen',
       status: 'Wacht tot je zegt waar hij voor is',
-      taken: (effect: string) =>
-        `Begrepen, die mail is vanaf nu van mij. Wat ik ermee doe: ${effect}. Schrijf me om dat te veranderen.`,
+      taken: (effect: string, inWords: boolean) =>
+        `Begrepen, die mail is vanaf nu van mij. Wat ik ermee doe: ‘${effect}’. ${inWords ? 'Schrijf me om dat te veranderen.' : 'Klik bovenaan op mijn naam en open ‘Wat ik doe’ om dat te veranderen.'}`,
     },
     instructionPlaceholder:
       'bijv. Facturen van Hetzner als gelezen markeren, of meldingen van LinkedIn archiveren',

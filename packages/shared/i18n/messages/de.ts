@@ -1442,8 +1442,8 @@ export const de: Messages = {
         `Hallo, ich bin ${name}. Sag mir, wofür ich da bin: welche E-Mails meine sind und was ich mit ihnen tun soll. Bis dahin nehme ich keine Mail.`,
       placeholder: 'z. B. Rechnungen von Hetzner, als gelesen markieren',
       status: 'Wartet darauf, wofür er da ist',
-      taken: (effect: string) =>
-        `Verstanden, diese Mail ist ab jetzt meine. Was ich damit tue: ${effect}. Schreib mir, um das zu ändern.`,
+      taken: (effect: string, inWords: boolean) =>
+        `Verstanden, diese Mail ist ab jetzt meine. Was ich damit tue: „${effect}“. ${inWords ? 'Schreib mir, um das zu ändern.' : 'Um das zu ändern, klick oben auf meinen Namen und öffne „Was ich tue“.'}`,
     },
     instructionPlaceholder:
       'z. B. Rechnungen von Hetzner als gelesen markieren oder LinkedIn-Benachrichtigungen archivieren',

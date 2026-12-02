@@ -785,8 +785,8 @@ export const ja: Messages = {
         `こんにちは、「${name}」です。私が何をすればいいか教えてください：どのメールが担当で、それをどうするか。教えてもらうまで、メールは受け取りません。`,
       placeholder: '例：Hetzner からの請求書、既読にする',
       status: '役目を教えてもらうのを待っています',
-      taken: (effect: string) =>
-        `わかりました。これからそのメールは私の担当です。やること：${effect}。変えたいときはここに書いてください。`,
+      taken: (effect: string, inWords: boolean) =>
+        `わかりました。これからそのメールは私の担当です。やること：「${effect}」。${inWords ? '変えたいときはここに書いてください。' : '変えたいときは、上の私の名前を押して「担当していること」を開いてください。'}`,
     },
     instructionPlaceholder:
       '例：Hetzner からの請求書は既読にする、LinkedIn の通知はアーカイブする',

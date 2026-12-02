@@ -784,8 +784,8 @@ export const ko: Messages = {
         `안녕하세요! 저는 「${name}」 봇이에요. 제가 무엇을 하면 될지 알려 주세요: 어떤 메일이 제 몫이고 그걸 어떻게 할지요. 알려 주시기 전까지는 메일을 받지 않아요.`,
       placeholder: '예: Hetzner 청구서, 읽음 처리',
       status: '무엇을 할지 듣기를 기다리는 중',
-      taken: (effect: string) =>
-        `알겠어요, 이제부터 그 메일은 제가 맡을게요. 하는 일: ${effect}. 바꾸고 싶으면 말해 주세요.`,
+      taken: (effect: string, inWords: boolean) =>
+        `알겠어요, 이제부터 그 메일은 제가 맡을게요. 하는 일: ‘${effect}’. ${inWords ? '바꾸고 싶으면 말해 주세요.' : '바꾸고 싶으면 위쪽 제 이름을 눌러 ‘하는 일’을 열어 주세요.'}`,
     },
     instructionPlaceholder:
       '예: Hetzner 청구서는 읽음 처리, LinkedIn 알림은 보관',

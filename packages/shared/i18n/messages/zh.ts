@@ -764,8 +764,8 @@ export const zh: Messages = {
         `你好，我是「${name}」。告诉我我是做什么的：哪些邮件归我，要怎么处理。在你告诉我之前，我不接任何邮件。`,
       placeholder: '例如：来自 Hetzner 的发票，标为已读',
       status: '等你告诉它做什么',
-      taken: (effect: string) =>
-        `明白了，从现在起这些邮件归我。我会这样处理：${effect}。想改的话直接告诉我。`,
+      taken: (effect: string, inWords: boolean) =>
+        `明白了，从现在起这些邮件归我。我会这样处理：“${effect}”。${inWords ? '想改的话直接告诉我。' : '想改的话，点上方我的名字，打开“我在做什么”。'}`,
     },
     instructionPlaceholder:
       '例如：来自 Hetzner 的发票标为已读，LinkedIn 通知归档',

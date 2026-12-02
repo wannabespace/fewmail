@@ -974,8 +974,8 @@ export const tr: Messages = {
         `Merhaba, ben ${name}. Bana ne için olduğumu söyle: hangi e-postalar benim ve onlarla ne yapayım. Söyleyene kadar hiçbir e-posta almıyorum.`,
       placeholder: 'örn. Hetzner faturaları, okundu say',
       status: 'Ne için olduğunu duymayı bekliyor',
-      taken: (effect: string) =>
-        `Anladım, bu e-postalar artık benim. Onlarla ne yapıyorum: ${effect}. Değiştirmek için bana yaz.`,
+      taken: (effect: string, inWords: boolean) =>
+        `Anladım, bu e-postalar artık benim. Onlarla ne yapıyorum: “${effect}”. ${inWords ? 'Değiştirmek için bana yaz.' : 'Değiştirmek için üstte adıma tıkla ve “Ne yapıyorum” bölümünü aç.'}`,
     },
     instructionPlaceholder:
       'örn. Hetzner faturalarını okundu say veya LinkedIn bildirimlerini arşivle',
