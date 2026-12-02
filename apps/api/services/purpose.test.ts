@@ -7,6 +7,11 @@ const job = (odds: number) => ({
   probabilities: { job: odds, none: 1 - odds },
 })
 
+const collect = {
+  choice: 'unsaid' as const,
+  probabilities: { unsaid: 0.8 },
+}
+
 describe('purposeFrom', () => {
   test('a greeting or a question leaves the bot asking what it is for', () => {
     expect(
@@ -18,15 +23,13 @@ describe('purposeFrom', () => {
         true
       )
     ).toBeNull()
-    expect(
-      purposeFrom(
-        {
-          effect: { choice: 'collect', probabilities: { collect: 0.7 } },
-          mail: job(0.55),
-        },
-        true
-      )
-    ).toBeNull()
+    expect(purposeFrom({ effect: collect, mail: job(0.3) }, true)).toBeNull()
+  })
+
+  test('loose words that Jev is unsure about are still taken, since only a sure no keeps it asking', () => {
+    expect(purposeFrom({ effect: collect, mail: job(0.45) }, false)).toBe(
+      'collect'
+    )
   })
 
   test('words that name its mail become its job, with the effect they say', () => {

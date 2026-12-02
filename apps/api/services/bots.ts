@@ -209,7 +209,7 @@ export const createBot = async (
 
 const PURPOSE_CHARS = 2000
 
-/** A greeting or a question names no mail: taken as the job, it would make the bot collect mail matching "hi". */
+/** A greeting or a question names no mail: taken as the job, it would make the bot collect mail matching "hi". Only a sure no keeps the bot asking, so loose words ("my bank's mail") are still a job. */
 export const purposeFrom = (
   read: {
     effect: Picked<MailBotEffect | typeof UNSAID>
@@ -217,10 +217,7 @@ export const purposeFrom = (
   },
   canDraft: boolean
 ): MailBotEffect | null => {
-  if (
-    read.mail.choice !== 'job' ||
-    (read.mail.probabilities.job ?? 0) < EFFECT_ODDS
-  ) {
+  if ((read.mail.probabilities.none ?? 0) >= EFFECT_ODDS) {
     return null
   }
   const effect = effectOf(read.effect)
@@ -247,8 +244,8 @@ export const takePurpose = async (
       mail: choice(
         'Whether this first message to a new email bot says which emails are its job',
         {
-          job: 'It names the emails the bot looks after: by sender, topic or kind, with or without what to do with them',
-          none: 'It names no emails: a greeting, a question to the bot, thanks or small talk',
+          job: 'It says which emails the bot looks after, even loosely: a sender, a company, a kind of sender (my bank, my landlord, shops), a topic or a kind of mail, with or without what to do with them',
+          none: 'It names no emails at all: only a greeting, a question to the bot about itself, thanks or small talk',
         }
       ),
     },
